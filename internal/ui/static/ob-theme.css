@@ -1,0 +1,284 @@
+/* Темы 8.5 / 8.3 (Такси), светлая и тёмная, для интерфейса «Предприятие»
+ * (internal/ui). Токены и переключатель — в /vendor/theme/theme.css;
+ * захардкоженные цвета inline-style перекрывает переходный слой theme.css.
+ * Селекторы с html[data-ob-theme] специфичнее базовых правил и правил
+ * управляемых форм, поэтому перекрашивают их без !important. */
+
+html[data-ob-theme] body {
+    font-family: var(--ob-font);
+    font-size: var(--ob-fs);
+    color: var(--ob-text);
+    background: var(--ob-bg);
+}
+html[data-ob-theme] h2,
+html[data-ob-theme] h3 { color: var(--ob-text); }
+
+/* ── Дашборд и виджеты (tplIndex) ─────────────────────────────────────── */
+html[data-ob-theme] .w-card {
+    background: var(--ob-surface);
+    border: 1px solid var(--ob-border-soft);
+    border-radius: var(--ob-card-radius);
+    box-shadow: var(--ob-shadow-card);
+}
+html[data-ob-theme] .w-title { color: var(--ob-text-muted); }
+html[data-ob-theme] .w-refresh { color: var(--ob-text-muted); }
+html[data-ob-theme] .w-refresh:hover { background: var(--ob-surface-muted); color: var(--ob-accent); }
+html[data-ob-theme] .w-kpi-value,
+html[data-ob-theme] a.w-kpi-link { color: var(--ob-text); }
+html[data-ob-theme] a.w-kpi-link:hover { color: var(--ob-accent); }
+html[data-ob-theme] .w-kpi-sub { color: var(--ob-text-faint); }
+html[data-ob-theme] .w-list th { background: var(--ob-table-head-bg); color: var(--ob-table-head-fg); border-bottom-color: var(--ob-table-border); }
+html[data-ob-theme] .w-list td { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .w-list .ob-row-link:hover td,
+html[data-ob-theme] .w-list .ob-row-link:focus-visible td { background: var(--ob-accent-soft); }
+html[data-ob-theme] .w-actions-row a { background: var(--ob-accent); color: var(--ob-on-accent); border-radius: var(--ob-radius-sm); }
+html[data-ob-theme] .w-actions-row a:hover { background: var(--ob-accent-hover); }
+html[data-ob-theme] .w-recent-row { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .w-recent-row .e { color: var(--ob-text-muted); }
+html[data-ob-theme] .w-recent-row a { color: var(--ob-accent); }
+html[data-ob-theme] .w-recent-row .ts { color: var(--ob-text-faint); }
+html[data-ob-theme] .w-error { background: var(--ob-danger-bg); color: var(--ob-danger); }
+html[data-ob-theme] .w-empty,
+html[data-ob-theme] .w-default-hint { color: var(--ob-text-faint); }
+html[data-ob-theme] .w-refresh-status { color: var(--ob-danger); }
+
+/* ── Оболочка: topbar, разделы, меню ─────────────────────────────────── */
+html[data-ob-theme] .topbar {
+    background: var(--ob-topbar-bg);
+    color: var(--ob-topbar-fg);
+    border-bottom: 1px solid var(--ob-topbar-border);
+}
+html[data-ob-theme] .topbar-title { color: var(--ob-topbar-accent); }
+html[data-ob-theme] .sys-btn,
+html[data-ob-theme] .nav-toggle { color: var(--ob-topbar-muted); }
+html[data-ob-theme] .sys-btn:hover,
+html[data-ob-theme] .nav-toggle:hover { background: var(--ob-topbar-hover); color: var(--ob-topbar-fg); }
+html[data-ob-theme] .topbar-search input {
+    background: var(--ob-topbar-input-bg);
+    border-color: var(--ob-topbar-input-border);
+    color: var(--ob-topbar-input-fg);
+}
+html[data-ob-theme] .topbar-search input::placeholder { color: var(--ob-topbar-muted); }
+html[data-ob-theme] .topbar-search input:focus { border-color: var(--ob-topbar-accent); background: var(--ob-topbar-input-bg); }
+html[data-ob-theme] .sys-drop,
+html[data-ob-theme] .sys-drop details.sys-group { background: var(--ob-surface); }
+html[data-ob-theme] .sys-drop > a,
+html[data-ob-theme] .sys-drop > button { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .sys-drop > a:hover,
+html[data-ob-theme] .sys-drop > button:hover { background: var(--ob-surface-soft); color: var(--ob-text); }
+html[data-ob-theme] .sys-drop .sys-group > summary { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .sys-drop .sys-group > summary:hover { background: var(--ob-surface-soft); color: var(--ob-accent); }
+html[data-ob-theme] .sys-group-body { background: var(--ob-surface-soft); }
+html[data-ob-theme] .sys-group-body > a { color: var(--ob-text-soft); border-top-color: var(--ob-border-soft); }
+html[data-ob-theme] .sys-group-body > a:hover { background: var(--ob-accent-soft); color: var(--ob-accent); }
+html[data-ob-theme] .sys-mode-block { border-top-color: var(--ob-border-soft); }
+html[data-ob-theme] .sys-mode-title { color: var(--ob-text-muted); }
+html[data-ob-theme] .sys-mode-block label { color: var(--ob-text-soft); }
+html[data-ob-theme] .sys-mode-block .sys-btn { background: var(--ob-surface-strong); color: var(--ob-text-soft); }
+html[data-ob-theme] .sys-drop .sys-logout { background: var(--ob-surface); }
+html[data-ob-theme] .sys-drop .sys-logout button { color: var(--ob-danger) !important; border-top-color: var(--ob-border-soft) !important; }
+
+html[data-ob-theme] .subsys-bar { background: var(--ob-subsys-bg); }
+html[data-ob-theme] .subsys-bar a { color: var(--ob-subsys-fg); }
+html[data-ob-theme] .subsys-bar a:hover { color: var(--ob-subsys-active-fg); background: var(--ob-subsys-hover); }
+html[data-ob-theme] .subsys-bar a.active { color: var(--ob-subsys-active-fg); border-bottom-color: var(--ob-subsys-active-border); }
+html[data-ob-theme] #ob-nav { background: var(--ob-nav-bg); color: var(--ob-nav-fg); border-right: 1px solid var(--ob-nav-border); }
+html[data-ob-theme] aside .sec,
+html[data-ob-theme] aside details.navsec > summary { color: var(--ob-nav-muted); }
+html[data-ob-theme] aside a { color: var(--ob-nav-fg); }
+html[data-ob-theme] aside a:hover { background: var(--ob-nav-hover); color: var(--ob-nav-active-fg); }
+html[data-ob-theme] aside details.navsec { background: transparent; box-shadow: none; }
+html[data-ob-theme] aside details.navsec > summary:hover { color: var(--ob-nav-fg); }
+html[data-ob-theme] aside details.navsec > summary::before { color: var(--ob-nav-muted); }
+
+/* ── Контент, карточки, таблицы ───────────────────────────────────────── */
+html[data-ob-theme] main { color: var(--ob-text); }
+html[data-ob-theme] .card,
+html[data-ob-theme] details {
+    background: var(--ob-surface);
+    border: 1px solid var(--ob-border-soft);
+    border-radius: var(--ob-card-radius);
+    box-shadow: var(--ob-shadow-card);
+}
+html[data-ob-theme] details summary { color: var(--ob-text-soft); }
+html[data-ob-theme] .breadcrumb { color: var(--ob-text-muted); }
+html[data-ob-theme] .breadcrumb a { color: var(--ob-accent); }
+html[data-ob-theme] .breadcrumb span { color: var(--ob-text-faint); }
+html[data-ob-theme] table { color: var(--ob-text-soft); }
+html[data-ob-theme] th,
+html[data-ob-theme] .tbl th,
+html[data-ob-theme] .tp-table th,
+html[data-ob-theme] .report-composed thead th {
+    background: var(--ob-table-head-bg);
+    color: var(--ob-table-head-fg);
+    border-bottom-color: var(--ob-table-border);
+}
+html[data-ob-theme] td,
+html[data-ob-theme] .tbl td,
+html[data-ob-theme] .report-composed td { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] tr:hover td,
+html[data-ob-theme] .tbl tr:hover td,
+html[data-ob-theme] .report-composed tr.grp:hover td,
+html[data-ob-theme] .tp-table tbody tr:hover td { background: var(--ob-row-hover); }
+html[data-ob-theme] .tp-table { border-color: var(--ob-border); border-radius: var(--ob-radius-sm); }
+html[data-ob-theme] .tp-table td { border-bottom-color: var(--ob-border-soft); border-right-color: var(--ob-border-soft); }
+html[data-ob-theme] .tp-table tbody tr:nth-child(even) td { background: var(--ob-row-zebra); }
+html[data-ob-theme] .tp-table .tp-footer td { background: var(--ob-surface-soft); border-top-color: var(--ob-border); }
+html[data-ob-theme] .tp-table input,
+html[data-ob-theme] .tp-table select { background: transparent; color: var(--ob-input-fg); }
+html[data-ob-theme] .tp-table input:focus,
+html[data-ob-theme] .tp-table select:focus { background: var(--ob-input-bg); border-color: var(--ob-accent); box-shadow: 0 0 0 2px var(--ob-focus); }
+html[data-ob-theme] .tp-table .del-btn { color: var(--ob-text-faint); }
+html[data-ob-theme] .tp-table .del-btn:hover { color: var(--ob-danger); }
+html[data-ob-theme] .report-composed.rep-zebra tbody tr:nth-child(even) { background: var(--ob-row-zebra); }
+html[data-ob-theme] .report-composed tr.grand td { border-top-color: var(--ob-border); }
+
+/* ── Кнопки и поля ────────────────────────────────────────────────────── */
+html[data-ob-theme] .btn { border-radius: var(--ob-radius-sm); }
+html[data-ob-theme] .btn-primary { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] .btn-primary:hover { background: var(--ob-accent-hover); }
+html[data-ob-theme] .btn-post { background: var(--ob-warning-solid); color: var(--ob-on-accent); }
+html[data-ob-theme] .btn-post:hover { background: var(--ob-warning-solid); filter: brightness(.92); }
+html[data-ob-theme] .btn-secondary { background: var(--ob-surface-strong); color: var(--ob-text-soft); }
+html[data-ob-theme] .btn-secondary:hover { background: var(--ob-border); }
+html[data-ob-theme] .btn-cancel { background: transparent; color: var(--ob-text-muted); border-color: var(--ob-border); }
+html[data-ob-theme] .btn-cancel:hover { background: var(--ob-surface-soft); }
+html[data-ob-theme] .btn-danger { background: var(--ob-danger); color: var(--ob-on-accent); }
+html[data-ob-theme] .btn-danger:hover { background: var(--ob-danger-hover); }
+html[data-ob-theme] label { color: var(--ob-text-soft); }
+html[data-ob-theme] input[type=text],
+html[data-ob-theme] input[type=search],
+html[data-ob-theme] input[type=email],
+html[data-ob-theme] input[type=password],
+html[data-ob-theme] input[type=number],
+html[data-ob-theme] input[type=date],
+html[data-ob-theme] input[type=datetime-local],
+html[data-ob-theme] input[type=time],
+html[data-ob-theme] select,
+html[data-ob-theme] textarea {
+    background: var(--ob-input-bg);
+    color: var(--ob-input-fg);
+    border-color: var(--ob-input-border);
+    border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] input:focus,
+html[data-ob-theme] select:focus,
+html[data-ob-theme] textarea:focus { border-color: var(--ob-accent); box-shadow: 0 0 0 3px var(--ob-focus); }
+html[data-ob-theme] input[readonly],
+html[data-ob-theme] textarea[readonly],
+html[data-ob-theme] select:disabled,
+html[data-ob-theme] input:disabled { background: var(--ob-input-readonly-bg); color: var(--ob-input-readonly-fg); }
+html[data-ob-theme] .error { background: var(--ob-danger-bg); border-color: var(--ob-danger-border); color: var(--ob-danger); }
+html[data-ob-theme] .empty { color: var(--ob-text-faint); }
+html[data-ob-theme] .form-group input[readonly],
+html[data-ob-theme] .form-group input:disabled:not([type=checkbox]):not([type=radio]),
+html[data-ob-theme] .form-group select:disabled,
+html[data-ob-theme] .form-group textarea[readonly] { background: var(--ob-input-readonly-bg); border-color: var(--ob-border-soft); color: var(--ob-input-readonly-fg); }
+html[data-ob-theme] .ob-hint { color: var(--ob-text-faint); }
+html[data-ob-theme] .tile-card,
+html[data-ob-theme] .search-hit { background: var(--ob-surface); border-color: var(--ob-border); border-radius: var(--ob-card-radius); }
+html[data-ob-theme] .tile-card:hover,
+html[data-ob-theme] .search-hit:hover { border-color: var(--ob-border-strong); box-shadow: var(--ob-shadow-card); }
+html[data-ob-theme] .tile-card.tile-selected { border-color: var(--ob-accent); box-shadow: 0 0 0 2px var(--ob-focus); }
+html[data-ob-theme] .tile-img { background: var(--ob-surface-muted); color: var(--ob-text-faint); }
+html[data-ob-theme] .tile-title,
+html[data-ob-theme] .search-hit-title { color: var(--ob-text); }
+html[data-ob-theme] .tile-subtitle,
+html[data-ob-theme] .search-hit-meta,
+html[data-ob-theme] .search-hit-entity { color: var(--ob-text-muted); }
+html[data-ob-theme] .tile-field,
+html[data-ob-theme] .tile-val { color: var(--ob-text-soft); }
+html[data-ob-theme] .tile-label { color: var(--ob-text-faint); }
+html[data-ob-theme] .tile-posted,
+html[data-ob-theme] .search-hit-posted { color: var(--ob-success); }
+html[data-ob-theme] .view-switch { border-color: var(--ob-border); }
+html[data-ob-theme] .view-switch .view-btn { background: var(--ob-surface); color: var(--ob-text-muted); border-right-color: var(--ob-border); }
+html[data-ob-theme] .view-switch .view-btn:hover { background: var(--ob-surface-soft); }
+html[data-ob-theme] .view-switch .view-btn.active { background: var(--ob-accent); color: var(--ob-on-accent); }
+
+/* ── Управляемые формы, табличные части, SlickGrid ────────────────────── */
+html[data-ob-theme] .managed-tab-btn { color: var(--ob-text-muted); }
+html[data-ob-theme] .managed-tab-btn.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); }
+html[data-ob-theme] .form-group-box { border-color: var(--ob-border-soft); }
+html[data-ob-theme] .ob-grid { border-color: var(--ob-border); border-radius: var(--ob-radius-sm); }
+html[data-ob-theme] .ob-grid .slick-header-columns,
+html[data-ob-theme] .ob-grid .slick-header-column { background: var(--ob-table-head-bg); border-color: var(--ob-table-border); color: var(--ob-table-head-fg); }
+html[data-ob-theme] .ob-grid .slick-header-column:hover { background: var(--ob-surface-muted); }
+html[data-ob-theme] .ob-grid .slick-cell { border-right-color: var(--ob-border-soft); border-bottom-color: var(--ob-border-soft); color: var(--ob-text-soft); }
+html[data-ob-theme] .ob-grid .slick-row.odd { background: var(--ob-row-zebra); }
+html[data-ob-theme] .ob-grid .slick-row:hover .slick-cell { background: var(--ob-row-hover); }
+html[data-ob-theme] .ob-grid .slick-cell.selected { background: var(--ob-accent-soft); }
+html[data-ob-theme] .ob-grid .slick-cell.active { box-shadow: inset 0 0 0 2px var(--ob-accent); }
+html[data-ob-theme] .ob-grid .grid-canvas .slick-row.active .slick-cell { background: var(--ob-accent-soft) !important; }
+html[data-ob-theme] .ob-grid .slick-footerrow { background: var(--ob-surface-soft); border-top-color: var(--ob-border); }
+html[data-ob-theme] .ob-grid .slick-footerrow-column { border-right-color: var(--ob-border-soft); color: var(--ob-text-soft); }
+html[data-ob-theme] .ob-grid .ob-ref { color: var(--ob-accent); }
+html[data-ob-theme] .ob-grid[data-ob-choice-error="1"] { outline-color: var(--ob-danger); }
+html[data-ob-theme] select[data-ref-choice-context][data-ob-choice-error="1"] { border-color: var(--ob-danger); background: var(--ob-danger-bg); box-shadow: 0 0 0 1px var(--ob-danger-border); }
+
+/* ── Модальные окна, просмотр изображений, ИИ-помощник, сообщения ─────── */
+html[data-ob-theme] dialog,
+html[data-ob-theme] .modal { background: var(--ob-surface); color: var(--ob-text); }
+html[data-ob-theme] .ob-image-viewer { background: #0f172a; color: #f8fafc; border-color: #475569; }
+html[data-ob-theme] #ob-ai-btn { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] #ob-ai-btn:hover { background: var(--ob-accent-hover); }
+html[data-ob-theme] #ob-ai-panel { background: var(--ob-surface); border-color: var(--ob-border); color: var(--ob-text); }
+html[data-ob-theme] #ob-ai-head { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] #ob-ai-log { background: var(--ob-bg); }
+html[data-ob-theme] #ob-ai-log .m.a { background: var(--ob-surface); border-color: var(--ob-border); color: var(--ob-text); }
+html[data-ob-theme] #ob-ai-log .m.u { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] #ob-ai-log .m.act { background: var(--ob-accent-soft); border-color: var(--ob-accent-border); color: var(--ob-text); }
+html[data-ob-theme] #ob-ai-log .m.err { background: var(--ob-danger-bg); border-color: var(--ob-danger-border); color: var(--ob-danger); }
+html[data-ob-theme] #ob-ai-log .m.a code,
+html[data-ob-theme] #ob-ai-log .m.a pre,
+html[data-ob-theme] #ob-ai-log .m.a th { background: var(--ob-surface-muted); }
+html[data-ob-theme] #ob-ai-foot { background: var(--ob-surface); border-top-color: var(--ob-border); }
+html[data-ob-theme] #ob-ai-input { background: var(--ob-input-bg); color: var(--ob-input-fg); border-color: var(--ob-input-border); }
+html[data-ob-theme] #ob-ai-send { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] #ob-ai-log .m.act .btns button { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] #ob-ai-log .m.act .btns button.sec { background: var(--ob-surface-strong); color: var(--ob-text-soft); }
+html[data-ob-theme] #ob-msg-bar { background: var(--ob-surface); border-top-color: var(--ob-border); color: var(--ob-text); }
+html[data-ob-theme] #ob-msg-head { background: var(--ob-surface-soft); }
+html[data-ob-theme] #ob-msg-head .ttl { color: var(--ob-text-soft); }
+
+/* ── Тема 8.3 (Такси): плотнее, углы почти прямые, Arial ─────────────── */
+html[data-ob-theme="taxi"] .topbar { height: 34px; padding: 0 12px; }
+html[data-ob-theme="taxi"] .topbar-title { font-size: 13px; }
+html[data-ob-theme="taxi"] .subsys-bar { padding: 0 8px; }
+html[data-ob-theme="taxi"] .subsys-bar a { padding: 6px 13px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] #ob-nav { width: 196px; padding: 10px 0; }
+html[data-ob-theme="taxi"] aside a { padding: 4px 12px; font-size: 12.5px; border-radius: 3px; }
+html[data-ob-theme="taxi"] aside .sec,
+html[data-ob-theme="taxi"] aside details.navsec > summary { margin: 10px 10px 3px; }
+html[data-ob-theme="taxi"] main { padding: 18px; }
+html[data-ob-theme="taxi"] h2 { font-size: 18px; margin-bottom: 14px; }
+html[data-ob-theme="taxi"] h3 { font-size: 14px; margin: 18px 0 8px; }
+html[data-ob-theme="taxi"] .card { padding: 16px; }
+html[data-ob-theme="taxi"] .btn { padding: 6px 13px; border-radius: 3px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .btn-sm { padding: 4px 9px; font-size: 12px; }
+html[data-ob-theme="taxi"] input[type=text],
+html[data-ob-theme="taxi"] input[type=search],
+html[data-ob-theme="taxi"] input[type=email],
+html[data-ob-theme="taxi"] input[type=password],
+html[data-ob-theme="taxi"] input[type=number],
+html[data-ob-theme="taxi"] input[type=date],
+html[data-ob-theme="taxi"] input[type=datetime-local],
+html[data-ob-theme="taxi"] select,
+html[data-ob-theme="taxi"] textarea { padding: 5px 8px; font-size: 12.5px; border-radius: 3px; }
+html[data-ob-theme="taxi"] th,
+html[data-ob-theme="taxi"] td { padding: 6px 8px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .tbl th,
+html[data-ob-theme="taxi"] .tbl td { padding: 5px 8px; }
+html[data-ob-theme="taxi"] .form-group { margin-bottom: 10px; }
+html[data-ob-theme="taxi"] label { font-size: 12px; margin-bottom: 3px; }
+html[data-ob-theme="taxi"] .tile-card { padding: 10px; }
+html[data-ob-theme="taxi"] .tp-table th,
+html[data-ob-theme="taxi"] .tp-table td { padding: 3px 6px; }
+html[data-ob-theme="taxi"] .ob-grid .slick-cell { padding: 2px 6px; }
+html[data-ob-theme="taxi"] .ob-grid .slick-header-column { padding: 4px 6px; }
+
+/* ── Расположение переключателя в шапке «Предприятия» ─────────────────── */
+html[data-ob-theme] .topbar .ob-theme-switcher { margin: 0 6px; flex: none; }
+@media (max-width: 900px) {
+    html[data-ob-theme] .topbar .ob-theme-switcher { margin: 0 2px; }
+}

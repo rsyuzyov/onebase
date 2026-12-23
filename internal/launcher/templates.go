@@ -18,6 +18,8 @@ const tplLauncherHead = `
 <head>
 <meta charset="utf-8">
 <title>{{.Title}}</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <link rel="stylesheet" href="/static/launcher.css">
 </head>
 <body>
@@ -36,18 +38,21 @@ const tplIndex = `
       <span class="brand-title">{{.Title}}</span>
     </div>
     <div class="appbar-actions">
+      <div class="ob-theme-switcher" data-ob-theme-switcher
+           data-label-dark="{{t $.Lang "Тёмная тема"}}" data-label-light="{{t $.Lang "Светлая тема"}}"
+           data-label-group="{{t $.Lang "Тема оформления"}}"></div>
       {{/* with, а не if: у части рендер-тестов данных об обновлении нет вовсе */}}
       {{with .Update}}{{if .Enabled}}
       <a class="tbtn{{if .ShowBadge}} upd-badge{{end}}" href="/updates"
          title="{{if .ShowBadge}}{{t $.Lang "Доступна новая версия платформы"}}{{else}}{{t $.Lang "Обновление платформы"}}{{end}}">
-        <svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v8h-6v-8H4z"/></svg>{{if .ShowBadge}} {{.LatestTag}}{{else}} {{t $.Lang "Обновление платформы"}}{{end}}
+        <svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v8h-6v-8H4z"/></svg><span class="appbar-label">{{if .ShowBadge}}{{.LatestTag}}{{else}}{{t $.Lang "Обновление платформы"}}{{end}}</span>
       </a>
       {{end}}{{end}}
       <a class="tbtn" href="/report-problem{{if .Selected}}?base={{.Selected.ID}}{{end}}" title="{{t $.Lang "Собрать отчёт об ошибке одним файлом"}}">
-        <svg viewBox="0 0 24 24"><path d="M20 8h-2.81a5.99 5.99 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.02 6.02 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63A5.99 5.99 0 0 0 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81a6 6 0 0 0 10.38 0H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg> {{t $.Lang "Сообщить об ошибке"}}
+        <svg viewBox="0 0 24 24"><path d="M20 8h-2.81a5.99 5.99 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.02 6.02 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63A5.99 5.99 0 0 0 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81a6 6 0 0 0 10.38 0H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg><span class="appbar-label">{{t $.Lang "Сообщить об ошибке"}}</span>
       </a>
       <a class="tbtn tbtn-danger" href="/killall{{if .Selected}}?sel={{.Selected.ID}}{{end}}" onclick="return confirmKillAll(this)" title="{{t $.Lang "Остановить все базы"}}">
-        <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg> {{t $.Lang "Стоп всё"}}
+        <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg><span class="appbar-label">{{t $.Lang "Стоп всё"}}</span>
       </a>
       <a class="tbtn danger" href="/quit" onclick="return quitLauncher()" title="{{t $.Lang "Завершить лаунчер"}}" aria-label="{{t $.Lang "Завершить лаунчер"}}">
         <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>

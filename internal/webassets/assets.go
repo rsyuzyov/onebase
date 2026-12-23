@@ -72,6 +72,14 @@ var quillFS embed.FS
 //go:embed lucide
 var lucideFS embed.FS
 
+// Theme — общие для всех поверхностей токены тем (8.5 / 8.3 Такси, светлая и
+// тёмная) и переключатель. Встраиваются один раз, раздаются и лаунчером, и
+// базой под /vendor/theme/, поэтому темы не расходятся между конфигуратором,
+// лаунчером и «Предприятием».
+//
+//go:embed theme
+var themeFS embed.FS
+
 // MonacoHandler serves the embedded Monaco tree. Mount it under
 // /vendor/monaco/ in every server that renders a Monaco editor.
 func MonacoHandler() http.Handler {
@@ -205,6 +213,22 @@ func lucideAssetMetadataValue() lucideAssetMetadata {
 		}
 	})
 	return lucideMetadata
+}
+
+// ThemeHandler serves the shared theme tokens and switcher script. Mount it
+// under /vendor/theme/ in every server that renders OneBase HTML pages.
+// The files are small and may change between releases, so they are revalidated
+// instead of cached as immutable.
+func ThemeHandler() http.Handler {
+	sub, err := fs.Sub(themeFS, "theme")
+	if err != nil {
+		return http.NotFoundHandler()
+	}
+	fileSrv := http.FileServer(http.FS(sub))
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		fileSrv.ServeHTTP(w, req)
+	})
 }
 
 // QuillHandler serves the embedded Quill bundle. Mount it under /vendor/quill/

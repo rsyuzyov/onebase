@@ -1,44 +1,8 @@
 /* Оформление стартового окна и служебных страниц лаунчера.
  *
- * Все цвета, отступы, радиусы и состояния собраны в переменных ниже: это точка
- * входа для тем (светлая/тёмная) и общий язык с конфигуратором и интерфейсом
- * Предприятия. Не хардкодить цвета в шаблонах и JS — только через var(). */
-:root {
-    color-scheme: light;
-    --ob-bg: #f1f3f6;
-    --ob-surface: #fff;
-    --ob-surface-soft: #f8f9fb;
-    --ob-surface-muted: #f1f3f6;
-    --ob-text: #1b1d21;
-    --ob-text-soft: #4a4f57;
-    --ob-text-muted: #747b86;
-    --ob-text-faint: #9aa1ab;
-    --ob-border: #dfe2e8;
-    --ob-border-soft: #eceef2;
-    --ob-border-strong: #c6ccd5;
-    --ob-accent: #278bf9;
-    --ob-accent-hover: #1478e8;
-    --ob-accent-active: #0c62c9;
-    --ob-accent-soft: #eaf3ff;
-    --ob-focus: rgba(39, 139, 249, .28);
-    --ob-success: #188a4a;
-    --ob-success-bg: #e7f6ed;
-    --ob-success-border: #bfe4cd;
-    --ob-danger: #cf3f3f;
-    --ob-danger-hover: #b83232;
-    --ob-danger-bg: #fdeeee;
-    --ob-danger-border: #f5c7c7;
-    --ob-warning: #8a5a00;
-    --ob-warning-bg: #fff6dd;
-    --ob-warning-border: #ecd9a3;
-    --ob-radius: 10px;
-    --ob-radius-sm: 7px;
-    --ob-shadow-sm: 0 1px 2px rgba(20, 30, 45, .06);
-    --ob-shadow-card: 0 1px 2px rgba(20, 30, 45, .05), 0 4px 14px rgba(20, 30, 45, .05);
-    --ob-shadow-modal: 0 18px 48px rgba(15, 23, 42, .22);
-    --ob-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --ob-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
-}
+ * Токены (цвета, радиусы, тени, шрифты, состояния) — в общем
+ * /vendor/theme/theme.css (темы 8.5 и 8.3, светлая/тёмная). Здесь только
+ * раскладка и компоненты; цвета не хардкодить — только var(--ob-*). */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { height: 100%; }
@@ -78,12 +42,12 @@ a:hover { text-decoration: underline; }
     height: 28px;
     border-radius: 8px;
     background: var(--ob-accent);
-    color: #fff;
+    color: var(--ob-on-accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    box-shadow: 0 1px 3px rgba(39, 139, 249, .35);
+    box-shadow: var(--ob-brand-shadow);
 }
 .brand-mark svg { width: 18px; height: 18px; fill: currentColor; }
 .brand-title {
@@ -102,7 +66,7 @@ a:hover { text-decoration: underline; }
 .appbar-actions .tbtn.tbtn-danger:hover { background: var(--ob-danger-bg); color: var(--ob-danger-hover); }
 .appbar-actions .tbtn.danger:hover { background: var(--ob-danger-bg); color: var(--ob-danger-hover); }
 .appbar-actions .tbtn.upd-badge { background: var(--ob-success-bg); border-color: var(--ob-success-border); color: var(--ob-success); }
-.appbar-actions .tbtn.upd-badge:hover { background: #d8f2e2; color: var(--ob-success); }
+.appbar-actions .tbtn.upd-badge:hover { background: var(--ob-success-hover-bg); color: var(--ob-success); }
 
 /* ── Панель действий ───────────────────────────────────────────────────── */
 .toolbar {
@@ -142,17 +106,17 @@ a:hover { text-decoration: underline; }
 .tbtn-primary {
     background: var(--ob-accent);
     border-color: var(--ob-accent);
-    color: #fff;
+    color: var(--ob-on-accent);
     font-weight: 600;
     padding: 0 11px;
-    box-shadow: 0 1px 2px rgba(39, 139, 249, .3);
+    box-shadow: var(--ob-shadow-sm);
 }
-.tbtn-primary:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); color: #fff; }
+.tbtn-primary:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); color: var(--ob-on-accent); }
 .tbtn-primary:active { background: var(--ob-accent-active); }
 .tbtn-danger { color: var(--ob-danger); border-color: var(--ob-danger-border); }
 .tbtn-danger:hover { background: var(--ob-danger-bg); border-color: var(--ob-danger); color: var(--ob-danger-hover); }
 .tbtn.upd-badge { background: var(--ob-success-bg); border-color: var(--ob-success-border); color: var(--ob-success); font-weight: 600; }
-.tbtn.upd-badge:hover { background: #d8f2e2; border-color: #9ed8b5; color: var(--ob-success); }
+.tbtn.upd-badge:hover { background: var(--ob-success-hover-bg); border-color: var(--ob-success-hover-border); color: var(--ob-success); }
 .tbtn-sep { width: 1px; height: 20px; background: var(--ob-border); margin: 0 2px; flex: none; }
 .tb-spacer { flex: 1 1 auto; min-width: 4px; }
 
@@ -171,7 +135,7 @@ a:hover { text-decoration: underline; }
     background: var(--ob-surface);
     border: 1px solid var(--ob-border);
     border-radius: var(--ob-radius-sm);
-    box-shadow: 0 8px 24px rgba(20, 30, 45, .14);
+    box-shadow: var(--ob-shadow-card);
 }
 #iso-menu a { display: block; padding: 8px 10px; border-radius: 5px; color: var(--ob-text-soft); font-size: 12.5px; text-decoration: none; }
 #iso-menu a:hover { background: var(--ob-accent-soft); color: var(--ob-accent); }
@@ -221,8 +185,8 @@ a:hover { text-decoration: underline; }
     box-shadow: var(--ob-shadow-sm);
     transition: border-color .12s, box-shadow .12s, background .12s;
 }
-.base-item:hover { border-color: #bcd6fb; background: #fbfdff; box-shadow: 0 2px 8px rgba(20, 30, 45, .07); }
-.base-item.selected { border-color: var(--ob-accent); background: #f4f9ff; box-shadow: 0 0 0 1px var(--ob-accent), 0 2px 10px rgba(39, 139, 249, .12); }
+.base-item:hover { border-color: var(--ob-hover-border); background: var(--ob-hover-bg); box-shadow: var(--ob-shadow-card); }
+.base-item.selected { border-color: var(--ob-selected-border); background: var(--ob-selected-bg); box-shadow: var(--ob-selected-shadow); }
 .base-item.selected::before {
     content: "";
     position: absolute;
@@ -231,7 +195,7 @@ a:hover { text-decoration: underline; }
     bottom: 10px;
     width: 3px;
     border-radius: 0 3px 3px 0;
-    background: var(--ob-accent);
+    background: var(--ob-selected-bar);
 }
 .base-item:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ob-focus); }
 .base-dot {
@@ -322,7 +286,7 @@ a:hover { text-decoration: underline; }
 
 /* ── Баннеры операций ──────────────────────────────────────────────────── */
 .flash { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--ob-border); font-size: 12.5px; line-height: 1.45; max-height: 30vh; overflow-y: auto; }
-.flash-error { background: var(--ob-danger-bg); border-bottom-color: var(--ob-danger-border); color: #8f1d1d; }
+.flash-error { background: var(--ob-danger-bg); border-bottom-color: var(--ob-danger-border); color: var(--ob-danger-text); }
 .flash-warning { background: var(--ob-warning-bg); border-bottom-color: var(--ob-warning-border); color: var(--ob-warning); }
 .flash-text { flex: 1; white-space: pre-wrap; word-break: break-word; }
 .flash-close { flex-shrink: 0; color: inherit; text-decoration: none; opacity: .6; font-size: 14px; padding: 0 2px; }
@@ -402,13 +366,13 @@ a:hover { text-decoration: underline; }
     text-decoration: none;
     transition: background .12s, border-color .12s, box-shadow .12s;
 }
-.btn-ok { background: var(--ob-accent); border-color: var(--ob-accent); color: #fff; font-weight: 600; }
+.btn-ok { background: var(--ob-accent); border-color: var(--ob-accent); color: var(--ob-on-accent); font-weight: 600; }
 .btn-ok:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); }
 .btn-cancel:hover { background: var(--ob-surface-soft); border-color: var(--ob-border-strong); text-decoration: none; }
-.btn-danger { background: var(--ob-danger); border-color: var(--ob-danger); color: #fff; font-weight: 600; }
+.btn-danger { background: var(--ob-danger); border-color: var(--ob-danger); color: var(--ob-on-accent); font-weight: 600; }
 .btn-danger:hover { background: var(--ob-danger-hover); border-color: var(--ob-danger-hover); }
 .btn-ok:focus-visible, .btn-cancel:focus-visible, .btn-danger:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ob-focus); }
-.err { background: var(--ob-danger-bg); border: 1px solid var(--ob-danger-border); color: #8f1d1d; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; }
+.err { background: var(--ob-danger-bg); border: 1px solid var(--ob-danger-border); color: var(--ob-danger-text); padding: 9px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; }
 
 /* ── Страница обновлений, результатов и отчёта об ошибке ───────────────── */
 .upd-card, .result-page {
@@ -446,7 +410,7 @@ a:hover { text-decoration: underline; }
 .rp-check input { accent-color: var(--ob-accent); }
 
 /* ── Диалоги ───────────────────────────────────────────────────────────── */
-.modal-back { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, .42); display: flex; align-items: center; justify-content: center; z-index: 100; overflow-y: auto; padding: 20px; }
+.modal-back { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--ob-overlay); display: flex; align-items: center; justify-content: center; z-index: 100; overflow-y: auto; padding: 20px; }
 .modal { background: var(--ob-surface); border: 1px solid var(--ob-border); border-radius: 12px; box-shadow: var(--ob-shadow-modal); width: 520px; max-width: 100%; max-height: calc(100vh - 40px); overflow-y: auto; padding: 22px 24px; outline: none; }
 .modal h3 { font-size: 15px; font-weight: 650; margin-bottom: 12px; letter-spacing: -.01em; }
 .modal p { font-size: 12.5px; color: var(--ob-text-soft); margin-bottom: 10px; line-height: 1.5; }
@@ -456,8 +420,8 @@ a:hover { text-decoration: underline; }
 .modal label input { width: auto; }
 .modal-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
 .modal-btns .btn-ok, .modal-btns .btn-cancel, .modal-btns .btn-danger { height: 34px; padding: 0 14px; font-size: 12.5px; }
-.modal-error { background: var(--ob-danger-bg); border: 1px solid var(--ob-danger-border); color: #8f1d1d; padding: 10px 12px; border-radius: 8px; }
-.modal-error p { color: #8f1d1d; margin: 0; }
+.modal-error { background: var(--ob-danger-bg); border: 1px solid var(--ob-danger-border); color: var(--ob-danger-text); padding: 10px 12px; border-radius: 8px; }
+.modal-error p { color: var(--ob-danger-text); margin: 0; }
 
 /* ── Вход в конфигуратор ───────────────────────────────────────────────── */
 .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--ob-bg); }
@@ -470,7 +434,7 @@ a:hover { text-decoration: underline; }
 .auth-field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ob-text-soft); margin-bottom: 5px; }
 .auth-input { width: 100%; height: 36px; padding: 0 11px; border: 1px solid var(--ob-border); border-radius: var(--ob-radius-sm); background: var(--ob-surface); color: var(--ob-text); font: inherit; font-size: 13px; outline: none; transition: border-color .12s, box-shadow .12s; }
 .auth-input:focus { border-color: var(--ob-accent); box-shadow: 0 0 0 3px var(--ob-focus); }
-.auth-submit { width: 100%; height: 36px; margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ob-accent); border-radius: var(--ob-radius-sm); background: var(--ob-accent); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.auth-submit { width: 100%; height: 36px; margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ob-accent); border-radius: var(--ob-radius-sm); background: var(--ob-accent); color: var(--ob-on-accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .auth-submit:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); }
 .auth-back { display: inline-flex; margin-top: 16px; font-size: 12.5px; color: var(--ob-accent); text-decoration: none; }
 .auth-back:hover { text-decoration: underline; }
@@ -488,3 +452,40 @@ a:hover { text-decoration: underline; }
     .form-page { margin: 12px auto; padding: 18px; }
     .form-row { flex-direction: column; gap: 0; }
 }
+
+/* ── Тема 8.3 (Такси): плотнее и компактнее, как форма 1С 8.3 ─────────── */
+html[data-ob-theme="taxi"] body { font-size: 12.5px; }
+html[data-ob-theme="taxi"] .appbar { height: 40px; padding: 0 12px; }
+html[data-ob-theme="taxi"] .brand-mark { width: 25px; height: 25px; border-radius: 4px; }
+html[data-ob-theme="taxi"] .brand-title { font-size: 13px; }
+html[data-ob-theme="taxi"] .appbar-actions .tbtn { height: 26px; }
+html[data-ob-theme="taxi"] .toolbar { min-height: 40px; padding: 6px 10px; }
+html[data-ob-theme="taxi"] .tbtn { height: 28px; border-radius: 3px; font-size: 12px; }
+html[data-ob-theme="taxi"] .list-panel { padding: 10px 12px 18px; }
+html[data-ob-theme="taxi"] .base-item { gap: 9px; padding: 8px 10px; margin-bottom: 4px; border-radius: 3px; }
+html[data-ob-theme="taxi"] .base-item.selected::before { top: 5px; bottom: 5px; border-radius: 0; }
+html[data-ob-theme="taxi"] .base-dot { width: 29px; height: 29px; border-radius: 4px; }
+html[data-ob-theme="taxi"] .base-dot svg { width: 16px; height: 16px; }
+html[data-ob-theme="taxi"] .base-name { font-size: 12.5px; margin-bottom: 1px; }
+html[data-ob-theme="taxi"] .base-sub { font-size: 11.5px; line-height: 1.4; }
+html[data-ob-theme="taxi"] .badge { height: 18px; font-size: 10.5px; border-radius: 9px; }
+html[data-ob-theme="taxi"] .info-panel { flex-basis: 276px; width: 276px; padding: 12px 14px; }
+html[data-ob-theme="taxi"] .info-name { font-size: 13.5px; margin-bottom: 8px; }
+html[data-ob-theme="taxi"] .info-table { font-size: 11.5px; }
+html[data-ob-theme="taxi"] .info-table td { padding: 3px 0; }
+html[data-ob-theme="taxi"] .info-table td:first-child { width: 86px; }
+html[data-ob-theme="taxi"] .btn-mini { height: 25px; border-radius: 3px; padding: 0 7px; font-size: 11px; }
+html[data-ob-theme="taxi"] .form-page, html[data-ob-theme="taxi"] .upd-card, html[data-ob-theme="taxi"] .result-page, html[data-ob-theme="taxi"] .auth-card { border-radius: 4px; }
+html[data-ob-theme="taxi"] .form-page { padding: 20px 22px; }
+html[data-ob-theme="taxi"] .form-page h2, html[data-ob-theme="taxi"] .upd-card h2, html[data-ob-theme="taxi"] .result-page h2 { font-size: 16px; }
+html[data-ob-theme="taxi"] .fg input, html[data-ob-theme="taxi"] .fg select, html[data-ob-theme="taxi"] .fg textarea,
+html[data-ob-theme="taxi"] .auth-input, html[data-ob-theme="taxi"] .result-page textarea, html[data-ob-theme="taxi"] .result-page select { height: 30px; padding: 0 8px; border-radius: 3px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .fg textarea, html[data-ob-theme="taxi"] .result-page textarea { height: auto; padding: 6px 8px; }
+html[data-ob-theme="taxi"] .btn-browse { width: 32px; height: 30px; border-radius: 3px; }
+html[data-ob-theme="taxi"] .btn-ok, html[data-ob-theme="taxi"] .btn-cancel, html[data-ob-theme="taxi"] .btn-danger, html[data-ob-theme="taxi"] .auth-submit { height: 30px; padding: 0 14px; border-radius: 3px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .modal { border-radius: 4px; padding: 18px 20px; }
+html[data-ob-theme="taxi"] .modal-btns .btn-ok, html[data-ob-theme="taxi"] .modal-btns .btn-cancel, html[data-ob-theme="taxi"] .modal-btns .btn-danger { height: 28px; }
+.auth-theme { position: fixed; top: 14px; right: 16px; }
+
+.appbar-actions .appbar-label { margin-left: 2px; }
+@media (max-width: 1040px) { .appbar-actions .appbar-label { display: none; } }

@@ -52,7 +52,10 @@ try{var _ct=localStorage.getItem('cfgCodeTheme');if(_ct?_ct==='light':window.cfg
 <script src="/static/code-theme.js"></script>
 <script>{{.InlineJSYaml}}</script>
 <title>{{t $.Lang "Конфигуратор"}} — {{if .AppName}}{{.AppName}}{{else}}{{.Base.Name}}{{end}}</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <link rel="stylesheet" href="/static/configurator.css">
+<link rel="stylesheet" href="/static/configurator-theme.css">
 </head>
 <body>
 <div class="topbar">
@@ -86,6 +89,9 @@ try{var _ct=localStorage.getItem('cfgCodeTheme');if(_ct?_ct==='light':window.cfg
   <button id="dbg-toggle" class="dbg-topbar-btn" onclick="dbgToggle()">&#128027; {{t $.Lang "Отладка: ВЫКЛ"}}</button>
   <button onclick="toggleSyntaxRef()" title="{{t $.Lang "Синтакс-помощник"}} (F1)" class="dbg-topbar-btn">&#10067; {{t $.Lang "Справка"}}</button>
   <span id="monaco-status" style="font-size:9px;color:#94a3b8">Monaco:...</span>
+  <div class="ob-theme-switcher" data-ob-theme-switcher
+       data-label-dark="{{t $.Lang "Тёмная тема"}}" data-label-light="{{t $.Lang "Светлая тема"}}"
+       data-label-group="{{t $.Lang "Тема оформления"}}"></div>
 </div>
 <div class="tabs">
   <a class="tab {{if eq .Tab "tree"}}active{{end}}" href="/bases/{{.Base.ID}}/configurator?tab=tree">🌳 {{t $.Lang "Дерево"}}</a>

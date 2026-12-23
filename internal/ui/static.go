@@ -13,6 +13,9 @@ import (
 //go:embed static/ui.js
 var uiJS []byte
 
+//go:embed static/ob-theme.css
+var obThemeCSS []byte
+
 //go:embed static/managed.js
 var managedJS []byte
 
@@ -28,6 +31,7 @@ var (
 	managedJSETag            = assetETag(managedJS)
 	queryBuilderJSETag       = assetETag(queryBuilderJS)
 	settingsNavigationJSETag = assetETag(settingsNavigationJS)
+	obThemeCSSETag           = assetETag(obThemeCSS)
 )
 
 func assetETag(b []byte) string {
@@ -70,6 +74,16 @@ func mountStatic(r chi.Router) {
 	r.Get("/static/query-builder.js", func(w http.ResponseWriter, req *http.Request) {
 		serveAppJS(w, req, queryBuilderJS, queryBuilderJSETag)
 	})
+	r.Get("/static/ob-theme.css", func(w http.ResponseWriter, req *http.Request) {
+		w.Header().Set("Content-Type", "text/css; charset=utf-8")
+		w.Header().Set("ETag", obThemeCSSETag)
+		w.Header().Set("Cache-Control", "no-cache")
+		if match := req.Header.Get("If-None-Match"); match != "" && match == obThemeCSSETag {
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
+		_, _ = w.Write(obThemeCSS)
+	})
 	r.Handle("/vendor/echarts/*", http.StripPrefix("/vendor/echarts/", webassets.EChartsHandler()))
 	// Monaco editor — инструменты разработчика (консоль кода/запросов, отладчик)
 	// грузят его офлайн вместо CDN.
@@ -83,4 +97,6 @@ func mountStatic(r chi.Router) {
 	// Lucide — спрайт иконок навигации (план 73): <use> ссылается на символ по
 	// этому пути, поэтому он нужен на каждой странице с панелью разделов.
 	r.Handle("/vendor/lucide/*", http.StripPrefix("/vendor/lucide/", webassets.LucideHandler()))
+	// Общие токены тем (8.5 / 8.3, светлая/тёмная) и переключатель.
+	r.Handle("/vendor/theme/*", http.StripPrefix("/vendor/theme/", webassets.ThemeHandler()))
 }

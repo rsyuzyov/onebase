@@ -1,0 +1,351 @@
+/* Темы 8.5 / 8.3 (Такси), светлая и тёмная, для конфигуратора и редактора
+ * управляемых форм. Токены и переключатель — в /vendor/theme/. Селекторы с
+ * html[data-ob-theme] перекрывают прежние цвета configurator.css и инлайновых
+ * <style> без !important; захардкоженные inline-style чинит переходный слой
+ * в theme.css. */
+
+html[data-ob-theme] body {
+    font-family: var(--ob-font);
+    font-size: var(--ob-fs);
+    background: var(--ob-bg);
+    color: var(--ob-text);
+}
+
+/* ── Свой заголовок страниц редактора форм ────────────────────────────── */
+html[data-ob-theme] header {
+    background: var(--ob-topbar-bg);
+    color: var(--ob-topbar-fg);
+    border-bottom: 1px solid var(--ob-topbar-border);
+    box-shadow: none;
+}
+html[data-ob-theme] header h1 { color: var(--ob-topbar-fg); }
+html[data-ob-theme] header a { color: var(--ob-topbar-muted); }
+html[data-ob-theme] header a:hover { color: var(--ob-topbar-fg); }
+html[data-ob-theme] .crumbs { color: var(--ob-topbar-muted); }
+
+/* ── Верхняя панель и вкладки ─────────────────────────────────────────── */
+html[data-ob-theme] .topbar {
+    background: var(--ob-topbar-bg);
+    color: var(--ob-topbar-fg);
+    border-bottom: 1px solid var(--ob-topbar-border);
+    box-shadow: none;
+}
+html[data-ob-theme] .topbar h1 { color: var(--ob-topbar-fg); }
+html[data-ob-theme] .topbar a { color: var(--ob-topbar-muted); }
+html[data-ob-theme] .topbar a:hover { color: var(--ob-topbar-fg); }
+html[data-ob-theme] .topbar > span { color: var(--ob-topbar-muted) !important; }
+html[data-ob-theme] .cfg-menu-btn,
+html[data-ob-theme] .dbg-topbar-btn {
+    background: var(--ob-topbar-hover);
+    border-color: var(--ob-topbar-border);
+    color: var(--ob-topbar-fg);
+}
+html[data-ob-theme] .cfg-menu-btn:hover,
+html[data-ob-theme] .dbg-topbar-btn:hover { background: var(--ob-topbar-hover); color: var(--ob-topbar-accent); }
+html[data-ob-theme] .dbg-topbar-btn.dbg-on { background: var(--ob-success); border-color: var(--ob-success); color: var(--ob-on-accent); }
+html[data-ob-theme] .dbg-topbar-btn.dbg-paused { background: var(--ob-warning-solid); border-color: var(--ob-warning-solid); color: var(--ob-on-accent); }
+html[data-ob-theme] .cfg-save-topbar { background: var(--ob-accent); border-color: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] .cfg-save-topbar:hover { background: var(--ob-accent-hover); }
+html[data-ob-theme] .run-enterprise-btn { background: var(--ob-accent); border-color: var(--ob-accent); }
+html[data-ob-theme] .run-enterprise-btn:hover { background: var(--ob-accent-hover); }
+html[data-ob-theme] .run-enterprise-btn svg { fill: var(--ob-on-accent); }
+html[data-ob-theme] #cfg-code-theme-toggle .cth-to-dark,
+html[data-ob-theme] #cfg-code-theme-toggle .cth-to-light { color: inherit; }
+html[data-ob-theme] .cfg-menu-dropdown,
+html[data-ob-theme] .cfg-ctx-menu {
+    background: var(--ob-surface);
+    border-color: var(--ob-border);
+    box-shadow: var(--ob-shadow-modal);
+}
+html[data-ob-theme] .cfg-menu-dropdown a,
+html[data-ob-theme] .cfg-ctx-item { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .cfg-menu-dropdown a:hover,
+html[data-ob-theme] .cfg-ctx-item:hover { background: var(--ob-accent-soft); color: var(--ob-accent); }
+
+html[data-ob-theme] .tabs { background: var(--ob-surface); border-bottom-color: var(--ob-border); }
+html[data-ob-theme] .tab { color: var(--ob-text-muted); }
+html[data-ob-theme] .tab:hover { color: var(--ob-accent); background: var(--ob-accent-soft); }
+html[data-ob-theme] .tab.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); }
+
+html[data-ob-theme] .err-box { background: var(--ob-danger-bg); border-color: var(--ob-danger-border); color: var(--ob-danger-text); }
+html[data-ob-theme] .success-box { background: var(--ob-success-bg); border-color: var(--ob-success-border); color: var(--ob-success); }
+
+/* ── Дерево и панели ──────────────────────────────────────────────────── */
+html[data-ob-theme] .cfg-left,
+html[data-ob-theme] .dbg-panel { background: var(--ob-surface); border-color: var(--ob-border); }
+html[data-ob-theme] .sidebar-toggle { background: var(--ob-surface-muted); border-color: var(--ob-border); color: var(--ob-text-muted); }
+html[data-ob-theme] .cfg-resizer:hover,
+html[data-ob-theme] .cfg-resizer.dragging { background: var(--ob-accent-border); }
+html[data-ob-theme] .cfg-group,
+html[data-ob-theme] .cfg-tree details summary { color: var(--ob-text-muted); }
+html[data-ob-theme] .cfg-sub { color: var(--ob-text-muted); }
+html[data-ob-theme] .cfg-sub:hover { background: var(--ob-accent-soft); color: var(--ob-accent); }
+html[data-ob-theme] .cfg-sub-label { color: var(--ob-text-faint); }
+html[data-ob-theme] .cfg-item { color: var(--ob-text-soft); }
+html[data-ob-theme] .cfg-item:hover { background: var(--ob-accent-soft); color: var(--ob-accent); }
+html[data-ob-theme] .cfg-item.sel { background: var(--ob-selected-bg); color: var(--ob-selected-border); border-left-color: var(--ob-selected-bar); }
+html[data-ob-theme] .cfg-item .bp { background: var(--ob-accent-soft); color: var(--ob-accent); }
+html[data-ob-theme] .cfg-dirty { color: var(--ob-warning); }
+html[data-ob-theme] .cfg-right { background: var(--ob-bg); color: var(--ob-text); }
+html[data-ob-theme] .ltab { color: var(--ob-text-muted); }
+html[data-ob-theme] .ltab:hover { color: var(--ob-accent); }
+html[data-ob-theme] .ltab.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); }
+html[data-ob-theme] .panel-title { color: var(--ob-text); }
+html[data-ob-theme] .panel-kind,
+html[data-ob-theme] .section-hd { color: var(--ob-text-muted); }
+html[data-ob-theme] .section-hd { border-top-color: var(--ob-border-soft); }
+html[data-ob-theme] .ob-zone { background: var(--ob-surface-soft); border-color: var(--ob-border-strong); }
+html[data-ob-theme] .ob-pool { background: var(--ob-surface-muted); }
+html[data-ob-theme] .ob-chip { background: var(--ob-surface); border-color: var(--ob-border); color: var(--ob-text-soft); }
+html[data-ob-theme] .ob-row-del { color: var(--ob-danger); }
+
+/* ── Таблицы и блоки ──────────────────────────────────────────────────── */
+html[data-ob-theme] .fields-tbl th { color: var(--ob-text-muted); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .fields-tbl td { color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .fields-tbl tr:hover td { background: var(--ob-row-hover); }
+html[data-ob-theme] .fields-tbl select {
+    background: var(--ob-input-bg); color: var(--ob-input-fg); border-color: var(--ob-input-border); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .fields-tbl select:focus { border-color: var(--ob-accent); }
+html[data-ob-theme] .ft-str { color: var(--ob-success); }
+html[data-ob-theme] .ft-num { color: var(--ob-accent); }
+html[data-ob-theme] .ft-date { color: var(--ob-warning); }
+html[data-ob-theme] .ft-bool { color: var(--ob-accent); }
+html[data-ob-theme] .ft-ref { color: var(--ob-accent); }
+html[data-ob-theme] .tp-block { background: var(--ob-surface-soft); border-color: var(--ob-border-soft); }
+html[data-ob-theme] .tp-hd { background: var(--ob-surface-muted); color: var(--ob-text-soft); }
+
+/* ── Редактор модуля и объекты ────────────────────────────────────────── */
+html[data-ob-theme] .module-tabs,
+html[data-ob-theme] .obj-tabs { border-bottom-color: var(--ob-border); }
+html[data-ob-theme] .module-tab,
+html[data-ob-theme] .obj-tab { color: var(--ob-text-muted); }
+html[data-ob-theme] .module-tab.active,
+html[data-ob-theme] .obj-tab.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); }
+html[data-ob-theme] .module-tab:hover,
+html[data-ob-theme] .obj-tab:hover { color: var(--ob-accent); background: var(--ob-accent-soft); }
+html[data-ob-theme] .obj-tab.active { background: var(--ob-surface); border-color: var(--ob-border); border-bottom-color: var(--ob-surface); }
+html[data-ob-theme] .edit-hint,
+html[data-ob-theme] .module-empty { color: var(--ob-text-faint); }
+html[data-ob-theme] .btn-save,
+html[data-ob-theme] .cfg-new-form .btn-create,
+html[data-ob-theme] .btn-primary {
+    background: var(--ob-accent); color: var(--ob-on-accent); border-color: var(--ob-accent);
+}
+html[data-ob-theme] .btn-save:hover,
+html[data-ob-theme] .cfg-new-form .btn-create:hover,
+html[data-ob-theme] .btn-primary:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); }
+html[data-ob-theme] .btn-check,
+html[data-ob-theme] .btn-secondary,
+html[data-ob-theme] .cfg-new-form .btn-cancel,
+html[data-ob-theme] .btn-browse {
+    background: var(--ob-surface); color: var(--ob-text-soft); border-color: var(--ob-border);
+}
+html[data-ob-theme] .btn-check:hover,
+html[data-ob-theme] .btn-secondary:hover,
+html[data-ob-theme] .btn-browse:hover { background: var(--ob-surface-soft); border-color: var(--ob-border-strong); color: var(--ob-text); }
+html[data-ob-theme] .btn-check { color: var(--ob-accent); border-color: var(--ob-accent-border); }
+html[data-ob-theme] .save-ok { color: var(--ob-success); }
+html[data-ob-theme] .check-pending { background: var(--ob-warning-bg); color: var(--ob-warning); }
+html[data-ob-theme] .check-ok { background: var(--ob-success-bg); color: var(--ob-success); }
+html[data-ob-theme] .check-err { background: var(--ob-danger-bg); color: var(--ob-danger); }
+html[data-ob-theme] #check-all-panel { background: var(--ob-surface); border-color: var(--ob-border); box-shadow: var(--ob-shadow-modal); }
+html[data-ob-theme] #check-all-panel header { background: var(--ob-topbar-bg); color: var(--ob-topbar-fg); }
+html[data-ob-theme] #check-all-panel header button { color: var(--ob-topbar-fg); }
+html[data-ob-theme] #check-all-body .check-row { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .cfg-add-btn { color: var(--ob-accent); }
+html[data-ob-theme] .cfg-add-btn:hover { background: var(--ob-accent-soft); }
+html[data-ob-theme] .cfg-new-form { border-top-color: var(--ob-border-soft); }
+html[data-ob-theme] .cfg-new-form input[type=text],
+html[data-ob-theme] .fg input[type=text],
+html[data-ob-theme] .fg textarea,
+html[data-ob-theme] .input-browse input,
+html[data-ob-theme] .wdg-map select {
+    background: var(--ob-input-bg); color: var(--ob-input-fg); border-color: var(--ob-input-border); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .cfg-new-form input[type=text]:focus,
+html[data-ob-theme] .fg input:focus,
+html[data-ob-theme] .fg textarea:focus,
+html[data-ob-theme] .input-browse input:focus { border-color: var(--ob-accent); box-shadow: 0 0 0 3px var(--ob-focus); }
+
+/* ── Конвертер, файлы, виджеты ────────────────────────────────────────── */
+html[data-ob-theme] .convert-form,
+html[data-ob-theme] .file-card,
+html[data-ob-theme] .convert-result { background: var(--ob-surface); border-color: var(--ob-border); border-radius: var(--ob-card-radius); }
+html[data-ob-theme] .convert-form h3,
+html[data-ob-theme] .file-card h3 { color: var(--ob-text); }
+html[data-ob-theme] .fg label { color: var(--ob-text-soft); }
+html[data-ob-theme] .fg .hint,
+html[data-ob-theme] .file-card p { color: var(--ob-text-muted); }
+html[data-ob-theme] .wdg-map,
+html[data-ob-theme] .wdg-preview { background: var(--ob-surface-soft); border-color: var(--ob-border); }
+html[data-ob-theme] .wdg-map label { color: var(--ob-text-soft); }
+html[data-ob-theme] .wdg-mapping { background: var(--ob-accent-soft); color: var(--ob-text-soft); }
+html[data-ob-theme] .wdg-err { color: var(--ob-danger); }
+html[data-ob-theme] .wdg-table th,
+html[data-ob-theme] .wdg-table td { border-color: var(--ob-border-soft); }
+html[data-ob-theme] .wdg-table th { background: var(--ob-surface-muted); color: var(--ob-text-soft); }
+html[data-ob-theme] .wdg-chart { border-bottom-color: var(--ob-border); }
+html[data-ob-theme] .wdg-xlab { color: var(--ob-text-muted); }
+html[data-ob-theme] pre.convert-out {
+    background: var(--ob-surface-soft); border-color: var(--ob-border); color: var(--ob-text-soft); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .applied { background: var(--ob-success-bg); color: var(--ob-success); }
+html[data-ob-theme] .cfg-ctx-menu { border-color: var(--ob-border); }
+
+/* ── Конструктор запросов, модалки, отладка ───────────────────────────── */
+html[data-ob-theme] .qb-modal,
+html[data-ob-theme] .cfg-modal-box { background: var(--ob-surface); color: var(--ob-text); box-shadow: var(--ob-shadow-modal); }
+html[data-ob-theme] .qb-modal-hd,
+html[data-ob-theme] .cfg-modal-hd { background: var(--ob-surface-soft); border-bottom-color: var(--ob-border); }
+html[data-ob-theme] .cfg-modal-hd h3 { color: var(--ob-text); }
+html[data-ob-theme] .cfg-modal-close { color: var(--ob-text-muted); }
+html[data-ob-theme] .cfg-modal-close:hover { color: var(--ob-text); }
+html[data-ob-theme] .qb-card { background: var(--ob-surface-soft); border-color: var(--ob-border); }
+html[data-ob-theme] .modal-error,
+html[data-ob-theme] .cfg-modal-loading { color: var(--ob-text-muted); }
+
+html[data-ob-theme] .dbg-status,
+html[data-ob-theme] .dbg-controls,
+html[data-ob-theme] .dbg-tabs,
+html[data-ob-theme] .dbg-console-input { border-color: var(--ob-border-soft); }
+html[data-ob-theme] .dbg-controls button,
+html[data-ob-theme] .dbg-console-input input {
+    background: var(--ob-surface-muted); border-color: var(--ob-border); color: var(--ob-text-soft); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .dbg-controls button:hover { background: var(--ob-surface-strong); }
+html[data-ob-theme] .dbg-tab { color: var(--ob-text-muted); }
+html[data-ob-theme] .dbg-tab:hover { color: var(--ob-accent); background: var(--ob-surface-soft); }
+html[data-ob-theme] .dbg-tab.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); }
+html[data-ob-theme] .dbg-content { color: var(--ob-text-soft); }
+html[data-ob-theme] .dbg-var-row { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .dbg-var-row:nth-child(even) { background: var(--ob-surface-soft); }
+html[data-ob-theme] .dbg-var-name { color: var(--ob-accent); border-right-color: var(--ob-border-soft); }
+html[data-ob-theme] .dbg-var-val { color: var(--ob-text-soft); border-right-color: var(--ob-border-soft); }
+html[data-ob-theme] .dbg-var-type { color: var(--ob-text-faint); }
+html[data-ob-theme] .dbg-stack-row,
+html[data-ob-theme] .dbg-bp-row { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .dbg-stack-row .proc,
+html[data-ob-theme] .dbg-bp-row .bp-file { color: var(--ob-accent); }
+html[data-ob-theme] .dbg-stack-row .loc,
+html[data-ob-theme] .dbg-bp-row .bp-line,
+html[data-ob-theme] .dbg-bp-row .bp-cond { color: var(--ob-text-muted); }
+html[data-ob-theme] .dbg-console-input button { background: var(--ob-accent); color: var(--ob-on-accent); }
+html[data-ob-theme] .dbg-console-line.dbg-err { color: var(--ob-danger); }
+html[data-ob-theme] .dbg-console-line.dbg-ok { color: var(--ob-success); }
+html[data-ob-theme] .dbg-empty { color: var(--ob-text-faint); }
+
+/* ── Редактор управляемых форм ────────────────────────────────────────── */
+html[data-ob-theme] .panel,
+html[data-ob-theme] .editor-pane,
+html[data-ob-theme] .editor-tools,
+html[data-ob-theme] .warn-panel,
+html[data-ob-theme] .attr-palette,
+html[data-ob-theme] .struct-palette { background: var(--ob-surface); border-color: var(--ob-border); }
+html[data-ob-theme] .panel h2 { color: var(--ob-accent); }
+html[data-ob-theme] .btn {
+    background: var(--ob-surface); color: var(--ob-text-soft); border-color: var(--ob-border); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .btn:hover { background: var(--ob-accent-soft); border-color: var(--ob-accent-border); }
+html[data-ob-theme] .btn-primary { background: var(--ob-accent); color: var(--ob-on-accent); border-color: var(--ob-accent); }
+html[data-ob-theme] .btn-primary:hover { background: var(--ob-accent-hover); border-color: var(--ob-accent-hover); }
+html[data-ob-theme] .btn-danger { background: var(--ob-danger); color: var(--ob-on-accent); border-color: var(--ob-danger); }
+html[data-ob-theme] .btn-danger:hover { background: var(--ob-danger-hover); }
+html[data-ob-theme] .btn-success { background: var(--ob-success); color: var(--ob-on-accent); border-color: var(--ob-success); }
+html[data-ob-theme] .btn-success:hover { background: var(--ob-success-hover-bg); }
+html[data-ob-theme] .tag-managed { background: var(--ob-success-bg); color: var(--ob-success); }
+html[data-ob-theme] .tag-autogen { background: var(--ob-accent-soft); color: var(--ob-accent); }
+html[data-ob-theme] .flash-ok { background: var(--ob-success-bg); color: var(--ob-success); }
+html[data-ob-theme] .flash-err { background: var(--ob-danger-bg); color: var(--ob-danger); }
+html[data-ob-theme] .empty { color: var(--ob-text-faint); }
+html[data-ob-theme] table th { background: var(--ob-surface-soft); color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] table th,
+html[data-ob-theme] table td { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] table tr:hover { background: var(--ob-row-hover); }
+html[data-ob-theme] .editor-pane-hd { background: var(--ob-surface-soft); color: var(--ob-text-soft); border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .pane-hd-path,
+html[data-ob-theme] .editor-meta,
+html[data-ob-theme] .layout-toggle,
+html[data-ob-theme] .attr-palette-label { color: var(--ob-text-muted); }
+html[data-ob-theme] .layout-btn,
+html[data-ob-theme] .source-tab { background: var(--ob-surface); color: var(--ob-text-soft); border-color: var(--ob-border); }
+html[data-ob-theme] .layout-btn.active,
+html[data-ob-theme] .source-tab.active { background: var(--ob-accent-soft); border-color: var(--ob-accent-border); color: var(--ob-accent); }
+html[data-ob-theme] .warn-item { border-bottom-color: var(--ob-border-soft); }
+html[data-ob-theme] .warn-item.error { color: var(--ob-danger); }
+html[data-ob-theme] .warn-item.warn { color: var(--ob-warning); }
+html[data-ob-theme] .warn-item.info { color: var(--ob-text-muted); }
+html[data-ob-theme] .editor-tabs { background: var(--ob-surface-soft); border-color: var(--ob-border-soft); }
+html[data-ob-theme] .editor-tab { color: var(--ob-text-muted); }
+html[data-ob-theme] .editor-tab.active { color: var(--ob-accent); border-bottom-color: var(--ob-accent); background: var(--ob-surface); }
+html[data-ob-theme] .attr-chip { background: var(--ob-accent-soft); border-color: var(--ob-accent-border); color: var(--ob-accent); }
+html[data-ob-theme] .struct-chip { background: var(--ob-warning-bg); border-color: var(--ob-warning-border); color: var(--ob-warning); }
+html[data-ob-theme] .tablepart-chip { background: var(--ob-warning-bg); border-color: var(--ob-warning-border); color: var(--ob-warning); }
+html[data-ob-theme] #canvas-host { background: var(--ob-surface); }
+html[data-ob-theme] .prop-splitter { background: var(--ob-border-soft); border-color: var(--ob-border); }
+html[data-ob-theme] .prop-panel { background: var(--ob-surface-soft); border-left-color: var(--ob-border-soft); }
+html[data-ob-theme] .prop-tabs { background: var(--ob-surface-soft); border-bottom-color: var(--ob-border); }
+html[data-ob-theme] .prop-tab { color: var(--ob-text-muted); }
+html[data-ob-theme] .prop-tab:hover,
+html[data-ob-theme] .prop-tab.active { color: var(--ob-accent); }
+html[data-ob-theme] .prop-tab.active { border-bottom-color: var(--ob-accent); }
+html[data-ob-theme] .prop-panel h4,
+html[data-ob-theme] .prop-row.prop-section { color: var(--ob-accent); }
+html[data-ob-theme] .prop-row.prop-section { border-top-color: var(--ob-border-soft); }
+html[data-ob-theme] .prop-row > label,
+html[data-ob-theme] .fc-field label,
+html[data-ob-theme] .fc-label { color: var(--ob-text-soft); }
+html[data-ob-theme] .prop-hint,
+html[data-ob-theme] .fc-cols-empty,
+html[data-ob-theme] .fc-kind { color: var(--ob-text-faint); }
+html[data-ob-theme] .prop-row input[type=text],
+html[data-ob-theme] .prop-row input[type=number],
+html[data-ob-theme] .prop-row select,
+html[data-ob-theme] .fc-field input,
+html[data-ob-theme] .fc-btn button {
+    background: var(--ob-input-bg); color: var(--ob-input-fg); border-color: var(--ob-input-border); border-radius: var(--ob-radius-sm);
+}
+html[data-ob-theme] .prop-choice-card { background: var(--ob-surface); border-color: var(--ob-border); }
+html[data-ob-theme] .fc-el.fc-selected { outline-color: var(--ob-accent); background: var(--ob-accent-soft); }
+html[data-ob-theme] .fc-group { border-color: var(--ob-border); }
+html[data-ob-theme] .fc-group > legend { color: var(--ob-text-soft); }
+html[data-ob-theme] .fc-pages { border-color: var(--ob-accent-border); }
+html[data-ob-theme] .fc-page { border-color: var(--ob-border-soft); }
+html[data-ob-theme] .fc-tab { color: var(--ob-accent); }
+html[data-ob-theme] .fc-col { background: var(--ob-surface-muted); border-color: var(--ob-border); color: var(--ob-text-soft); }
+html[data-ob-theme] .fc-col.fc-selected { outline-color: var(--ob-accent); background: var(--ob-accent-soft); }
+html[data-ob-theme] .fc-pic { background: var(--ob-accent-soft); color: var(--ob-accent); border-color: var(--ob-accent-border); }
+html[data-ob-theme] .fc-table .fc-tp { background: var(--ob-warning-bg); color: var(--ob-warning); }
+html[data-ob-theme] .fc-unknown,
+html[data-ob-theme] .fc-banner { background: var(--ob-danger-bg); color: var(--ob-danger); }
+html[data-ob-theme] .prop-panel .prop-empty { color: var(--ob-text-faint); }
+
+/* ── Тема 8.3: плотнее и компактнее ───────────────────────────────────── */
+html[data-ob-theme="taxi"] body { font-size: 12.5px; }
+html[data-ob-theme="taxi"] .topbar { padding: 5px 12px; }
+html[data-ob-theme="taxi"] .topbar h1 { font-size: 13px; }
+html[data-ob-theme="taxi"] .tabs { padding: 0 10px; }
+html[data-ob-theme="taxi"] .tab { padding: 6px 14px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .cfg-item { padding: 4px 10px; font-size: 12.5px; }
+html[data-ob-theme="taxi"] .cfg-group,
+html[data-ob-theme="taxi"] .cfg-tree details summary { padding: 7px 10px 3px; }
+html[data-ob-theme="taxi"] .cfg-sub { padding: 2px 10px 2px 32px; }
+html[data-ob-theme="taxi"] .ltab,
+html[data-ob-theme="taxi"] .module-tab,
+html[data-ob-theme="taxi"] .obj-tab { padding: 5px 12px; font-size: 12px; }
+html[data-ob-theme="taxi"] .cfg-right,
+html[data-ob-theme="taxi"] .pad { padding: 12px; }
+html[data-ob-theme="taxi"] .panel-title { font-size: 15px; }
+html[data-ob-theme="taxi"] .btn-save,
+html[data-ob-theme="taxi"] .btn-check,
+html[data-ob-theme="taxi"] .btn-primary,
+html[data-ob-theme="taxi"] .btn-secondary,
+html[data-ob-theme="taxi"] .btn-browse,
+html[data-ob-theme="taxi"] .btn { border-radius: 3px; font-size: 12px; padding: 5px 12px; }
+html[data-ob-theme="taxi"] .cfg-new-form .btn-create,
+html[data-ob-theme="taxi"] .cfg-new-form .btn-cancel { border-radius: 3px; }
+html[data-ob-theme="taxi"] .convert-form,
+html[data-ob-theme="taxi"] .file-card,
+html[data-ob-theme="taxi"] .panel,
+html[data-ob-theme="taxi"] .editor-pane,
+html[data-ob-theme="taxi"] .editor-tools { border-radius: 4px; }

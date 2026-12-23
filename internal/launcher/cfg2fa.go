@@ -28,8 +28,11 @@ const cfgChallengeCookie = "onebase_cfg_2fa"
 var cfg2FATmpl = template.Must(template.New("cfg-2fa").Funcs(template.FuncMap{"t": tr}).Parse(`<!DOCTYPE html>
 <html lang="{{.Lang}}">
 <head><meta charset="utf-8"><title>{{t $.Lang "Конфигуратор — Вход"}}</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <link rel="stylesheet" href="/static/launcher.css"></head>
 <body class="auth-page">
+<div class="auth-theme"><div data-ob-theme-switcher data-label-dark="{{t $.Lang "Тёмная тема"}}" data-label-light="{{t $.Lang "Светлая тема"}}" data-label-group="{{t $.Lang "Тема оформления"}}"></div></div>
 <div class="auth-card">
   <h2 class="auth-title">🔐 {{t $.Lang "Подтверждение входа"}}</h2>
   <div class="auth-sub">{{t $.Lang "Код из приложения-аутентификатора или резервный код"}} — {{.Login}}</div>

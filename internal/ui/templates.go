@@ -1620,7 +1620,9 @@ const tplHead = `
   "imageError" (t (or $.Lang "ru") "Не удалось загрузить изображение")
   "imageArea" (t (or $.Lang "ru") "Область просмотра изображения")
 )}}</script>
-{{messagesMeta .}}<script src="/static/ui.js"></script>
+{{messagesMeta .}}<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
+<script src="/static/ui.js"></script>
 <style>
 .ob-embedded .topbar,.ob-embedded .subsys-bar,.ob-embedded #ob-nav{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1870,6 +1872,7 @@ body:has(.ob-shell-main) .subsys-bar,body:has(.ob-page-application) .subsys-bar{
 .img-actions{display:flex;gap:8px;align-items:center}
 .img-field label.btn{cursor:pointer;margin:0}
 </style>
+<link rel="stylesheet" href="/static/ob-theme.css">
 </head><body data-ob-dev="{{if .Cfg.Dev}}1{{else}}0{{end}}">
 {{end}}
 `
@@ -1891,6 +1894,9 @@ const tplNav = `
       <button type="submit" class="sys-btn" title="{{t $.Lang "Открывать формы во вкладках"}}">&#10697; {{t $.Lang "Вкладки"}}</button>
     {{end}}
   </form>{{end}}
+  <div class="ob-theme-switcher" data-ob-theme-switcher
+       data-label-dark="{{t $.Lang "Тёмная тема"}}" data-label-light="{{t $.Lang "Светлая тема"}}"
+       data-label-group="{{t $.Lang "Тема оформления"}}"></div>
   <div class="sys-menu">
     <button class="sys-btn" type="button" data-ob-toggle-target="sysd">&#9881; {{t $.Lang "Система"}} &#9660;</button>
     <div class="sys-drop" id="sysd">

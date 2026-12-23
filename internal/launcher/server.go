@@ -246,6 +246,9 @@ func (s *Server) ListenAndServe() error {
 	// есть хеш содержимого, поэтому здесь не нужен общий noStore для старых
 	// неверсионированных vendor-ассетов: спрайт можно безопасно кэшировать.
 	r.Handle("/vendor/lucide/*", launcherLucideHandler())
+	// Общие токены тем и переключатель — один источник для лаунчера,
+	// конфигуратора и «Предприятия».
+	r.Handle("/vendor/theme/*", noStore(http.StripPrefix("/vendor/theme/", webassets.ThemeHandler())))
 
 	// Launcher pages (no auth)
 	r.Get(launcherCookieMigrationPath, s.migrateLegacyLauncherCookies)

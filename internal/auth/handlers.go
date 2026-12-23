@@ -37,6 +37,8 @@ func credentialsTooLong(login, password string) bool {
 var loginTmpl = template.Must(template.New("login").Parse(`<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Вход — onebase</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <script>
 // Logout redirects here; JSON/SSO/bootstrap logins are also isolated by the
 // session scope in the app shell. Leave unrelated sessionStorage keys intact.
@@ -46,28 +48,29 @@ var loginTmpl = template.Must(template.New("login").Parse(`<!DOCTYPE html>
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f0f0;display:flex;align-items:center;justify-content:center;height:100vh}
-.box{background:#fff;padding:32px 40px;border:1px solid #ccc;border-radius:4px;width:340px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-h2{margin:0 0 24px;color:#1a5fa8;font-size:18px;font-weight:600}
-label{display:block;font-size:13px;margin-bottom:4px;color:#333;font-weight:500}
-input,select{width:100%;padding:8px 10px;border:1px solid #bbb;border-radius:3px;font-size:14px;margin-bottom:16px;outline:none;background:#fff}
-input:focus,select:focus{border-color:#1a5fa8;box-shadow:0 0 0 2px rgba(26,95,168,.15)}
-.btn{width:100%;background:#1a5fa8;color:#fff;border:none;padding:10px;font-size:14px;border-radius:3px;cursor:pointer;font-weight:500}
-.btn:hover{background:#1550a0}
-.err{color:#c00;font-size:13px;margin-bottom:14px;padding:8px;background:#fff0f0;border-radius:3px;border:1px solid #fcc}
-.sep{display:flex;align-items:center;gap:8px;color:#94a3b8;font-size:12px;margin:4px 0 14px}
-.sep:before,.sep:after{content:"";flex:1;height:1px;background:#e2e8f0}
-.btn-sso{display:block;text-align:center;text-decoration:none;background:#fff;color:#1a5fa8;border:1px solid #1a5fa8;margin-bottom:8px;line-height:20px}
-.btn-sso:hover{background:#f0f6ff}
+body{font-family:var(--ob-font);font-size:var(--ob-fs);color:var(--ob-text);background:var(--ob-bg);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.box{background:var(--ob-surface);padding:30px 34px;border:1px solid var(--ob-border);border-radius:var(--ob-card-radius);width:380px;max-width:100%;box-shadow:var(--ob-shadow-card)}
+h2{margin:0 0 22px;color:var(--ob-text);font-size:18px;font-weight:650;letter-spacing:-.01em}
+label{display:block;font-size:12.5px;margin-bottom:5px;color:var(--ob-text-soft);font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--ob-input-border);border-radius:var(--ob-radius-sm);font-size:13px;margin-bottom:16px;outline:none;background:var(--ob-input-bg);color:var(--ob-input-fg)}
+input:focus,select:focus{border-color:var(--ob-accent);box-shadow:0 0 0 3px var(--ob-focus)}
+.btn{width:100%;background:var(--ob-accent);color:var(--ob-on-accent);border:1px solid var(--ob-accent);padding:9px;font-size:13.5px;border-radius:var(--ob-radius-sm);cursor:pointer;font-weight:600}
+.btn:hover{background:var(--ob-accent-hover);border-color:var(--ob-accent-hover)}
+.err{color:var(--ob-danger-text);font-size:12.5px;margin-bottom:14px;padding:8px 10px;background:var(--ob-danger-bg);border-radius:var(--ob-radius-sm);border:1px solid var(--ob-danger-border)}
+.sep{display:flex;align-items:center;gap:8px;color:var(--ob-text-muted);font-size:12px;margin:4px 0 14px}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--ob-border)}
+.btn-sso{display:block;text-align:center;text-decoration:none;background:var(--ob-surface);color:var(--ob-accent);border:1px solid var(--ob-accent-border);margin-bottom:8px;line-height:20px}
+.btn-sso:hover{background:var(--ob-accent-soft)}
 .ob-login-field{position:relative}
 .ob-login-field input{padding-right:32px}
-.ob-users-toggle{position:absolute;right:1px;top:1px;height:35px;width:30px;border:none;background:transparent;color:#555;cursor:pointer;font-size:12px}
-.ob-users{position:absolute;left:0;right:0;top:37px;z-index:10;max-height:240px;overflow:auto;list-style:none;background:#fff;border:1px solid #bbb;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.ob-users li{padding:7px 10px;font-size:14px;cursor:pointer}
-.ob-users li .ob-user-login{color:#94a3b8;font-size:12px;margin-left:6px}
-.ob-users li:hover,.ob-users li.active{background:#e8f0fb}
+.ob-users-toggle{position:absolute;right:1px;top:1px;height:35px;width:30px;border:none;background:transparent;color:var(--ob-text-muted);cursor:pointer;font-size:12px}
+.ob-users{position:absolute;left:0;right:0;top:37px;z-index:10;max-height:240px;overflow:auto;list-style:none;background:var(--ob-surface);border:1px solid var(--ob-border);border-radius:var(--ob-radius-sm);box-shadow:var(--ob-shadow-modal)}
+.ob-users li{padding:7px 10px;font-size:13.5px;cursor:pointer;color:var(--ob-text-soft)}
+.ob-users li .ob-user-login{color:var(--ob-text-muted);font-size:12px;margin-left:6px}
+.ob-users li:hover,.ob-users li.active{background:var(--ob-accent-soft)}
 </style></head>
 <body>
+<div style="position:fixed;top:14px;right:16px"><div data-ob-theme-switcher data-label-dark="Тёмная тема" data-label-light="Светлая тема" data-label-group="Тема оформления"></div></div>
 <div class="box">
   <h2>⚡ onebase — Вход</h2>
   {{if .Error}}<div class="err">{{.Error}}</div>{{end}}

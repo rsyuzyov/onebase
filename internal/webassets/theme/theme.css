@@ -1,0 +1,599 @@
+/* Общие токены тем OneBase для всех поверхностей: лаунчер, конфигуратор,
+ * «Предприятие». Подключается перед CSS конкретной поверхности.
+ *
+ * Темы: 8.5 (v85) и 8.3 / Такси (taxi), каждая в светлом и тёмном варианте.
+ * Палитры и метрики сверены с 1c-html-components (MIT) — .tx-taxi/.tx-v85
+ * и их тёмными вариантами.
+ *
+ * Разметка получает data-ob-theme="v85|taxi" и data-ob-dark="0|1" из theme.js
+ * до загрузки CSS, поэтому переключение не мигает. */
+
+:root,
+html[data-ob-theme="v85"][data-ob-dark="0"] {
+    color-scheme: light;
+    --ob-bg: #f1f3f6;
+    --ob-surface: #fff;
+    --ob-surface-soft: #f8f9fb;
+    --ob-surface-muted: #f1f3f6;
+    --ob-surface-strong: #e8ebf0;
+    --ob-text: #1b1d21;
+    --ob-text-soft: #4a4f57;
+    --ob-text-muted: #747b86;
+    --ob-text-faint: #9aa1ab;
+    --ob-border: #dfe2e8;
+    --ob-border-soft: #eceef2;
+    --ob-border-strong: #c6ccd5;
+    --ob-accent: #278bf9;
+    --ob-accent-hover: #1478e8;
+    --ob-accent-active: #0c62c9;
+    --ob-accent-soft: #eaf3ff;
+    --ob-accent-soft-hover: #dcecff;
+    --ob-accent-border: #bcd6fb;
+    --ob-on-accent: #fff;
+    --ob-focus: rgba(39, 139, 249, .28);
+    --ob-success: #188a4a;
+    --ob-success-bg: #e7f6ed;
+    --ob-success-border: #bfe4cd;
+    --ob-success-hover-bg: #d8f2e2;
+    --ob-success-hover-border: #9ed8b5;
+    --ob-danger: #cf3f3f;
+    --ob-danger-hover: #b83232;
+    --ob-danger-bg: #fdeeee;
+    --ob-danger-border: #f5c7c7;
+    --ob-danger-text: #8f1d1d;
+    --ob-warning: #8a5a00;
+    --ob-warning-solid: #d99a00;
+    --ob-warning-bg: #fff6dd;
+    --ob-warning-border: #ecd9a3;
+    --ob-hover-bg: #fbfdff;
+    --ob-hover-border: #bcd6fb;
+    --ob-selected-bg: #f4f9ff;
+    --ob-selected-border: #278bf9;
+    --ob-selected-bar: #278bf9;
+    --ob-selected-shadow: 0 0 0 1px #278bf9, 0 2px 10px rgba(39, 139, 249, .12);
+    --ob-overlay: rgba(15, 23, 42, .42);
+    --ob-radius: 10px;
+    --ob-radius-sm: 7px;
+    --ob-card-radius: 12px;
+    --ob-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ob-fs: 13px;
+    --ob-control-h: 32px;
+    --ob-input-h: 36px;
+    --ob-btn-h: 36px;
+    --ob-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    --ob-shadow-sm: 0 1px 2px rgba(20, 30, 45, .06);
+    --ob-shadow-card: 0 1px 2px rgba(20, 30, 45, .05), 0 4px 16px rgba(20, 30, 45, .06);
+    --ob-shadow-modal: 0 18px 48px rgba(15, 23, 42, .22);
+    --ob-brand-shadow: 0 1px 3px rgba(39, 139, 249, .35);
+    --ob-topbar-bg: #fff;
+    --ob-topbar-fg: #1b1d21;
+    --ob-topbar-muted: #747b86;
+    --ob-topbar-border: #dfe2e8;
+    --ob-topbar-input-bg: #f5f6f8;
+    --ob-topbar-input-border: #dfe2e8;
+    --ob-topbar-input-fg: #1b1d21;
+    --ob-topbar-accent: #1478e8;
+    --ob-topbar-hover: rgba(20, 30, 45, .06);
+    --ob-subsys-bg: #f1f3f6;
+    --ob-subsys-fg: #4a4f57;
+    --ob-subsys-hover: #e8ecf1;
+    --ob-subsys-active-fg: #1478e8;
+    --ob-subsys-active-border: #278bf9;
+    --ob-nav-bg: #f7f8fa;
+    --ob-nav-fg: #4a4f57;
+    --ob-nav-muted: #8a919b;
+    --ob-nav-hover: #eef1f5;
+    --ob-nav-active: #e3efff;
+    --ob-nav-active-fg: #1478e8;
+    --ob-nav-border: #dfe2e8;
+    --ob-table-head-bg: #eef2f7;
+    --ob-table-head-fg: #334155;
+    --ob-table-border: #cbd5e1;
+    --ob-row-hover: #f8fafc;
+    --ob-row-zebra: #fafbfc;
+    --ob-input-bg: #fff;
+    --ob-input-fg: #1b1d21;
+    --ob-input-border: #dfe2e8;
+    --ob-input-readonly-bg: #f1f5f9;
+    --ob-input-readonly-fg: #475569;
+}
+
+html[data-ob-theme="v85"][data-ob-dark="1"] {
+    color-scheme: dark;
+    --ob-bg: #1a1b1f;
+    --ob-surface: #24262b;
+    --ob-surface-soft: #2a2c32;
+    --ob-surface-muted: #30333a;
+    --ob-surface-strong: #383c44;
+    --ob-text: #ededf2;
+    --ob-text-soft: #c6c8ce;
+    --ob-text-muted: #9b9fa8;
+    --ob-text-faint: #777c86;
+    --ob-border: #3d4048;
+    --ob-border-soft: #2e3137;
+    --ob-border-strong: #565b66;
+    --ob-accent: #5aa6f9;
+    --ob-accent-hover: #7db9fa;
+    --ob-accent-active: #3d8de6;
+    --ob-accent-soft: #23364d;
+    --ob-accent-soft-hover: #2b4563;
+    --ob-accent-border: #3f6a9e;
+    --ob-on-accent: #fff;
+    --ob-focus: rgba(90, 166, 249, .38);
+    --ob-success: #6fcf97;
+    --ob-success-bg: #1f352a;
+    --ob-success-border: #2f5a43;
+    --ob-success-hover-bg: #274535;
+    --ob-success-hover-border: #3d7658;
+    --ob-danger: #ff8a80;
+    --ob-danger-hover: #ffa39c;
+    --ob-danger-bg: #3a2224;
+    --ob-danger-border: #6b3a3e;
+    --ob-danger-text: #ffb4ae;
+    --ob-warning: #f3c86a;
+    --ob-warning-solid: #c98f00;
+    --ob-warning-bg: #3a3120;
+    --ob-warning-border: #66542e;
+    --ob-hover-bg: #2b2f37;
+    --ob-hover-border: #4d6f9c;
+    --ob-selected-bg: #223349;
+    --ob-selected-border: #5aa6f9;
+    --ob-selected-bar: #5aa6f9;
+    --ob-selected-shadow: 0 0 0 1px #5aa6f9, 0 2px 10px rgba(0, 0, 0, .25);
+    --ob-overlay: rgba(0, 0, 0, .6);
+    --ob-radius: 10px;
+    --ob-radius-sm: 7px;
+    --ob-card-radius: 12px;
+    --ob-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ob-fs: 13px;
+    --ob-control-h: 32px;
+    --ob-input-h: 36px;
+    --ob-btn-h: 36px;
+    --ob-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+    --ob-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --ob-shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .22);
+    --ob-shadow-modal: 0 18px 48px rgba(0, 0, 0, .55);
+    --ob-brand-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+    --ob-topbar-bg: #202227;
+    --ob-topbar-fg: #ededf2;
+    --ob-topbar-muted: #9b9fa8;
+    --ob-topbar-border: #343740;
+    --ob-topbar-input-bg: #2a2c32;
+    --ob-topbar-input-border: #444750;
+    --ob-topbar-input-fg: #ededf2;
+    --ob-topbar-accent: #7db9fa;
+    --ob-topbar-hover: rgba(255, 255, 255, .08);
+    --ob-subsys-bg: #202227;
+    --ob-subsys-fg: #b7bac2;
+    --ob-subsys-hover: #2a2d34;
+    --ob-subsys-active-fg: #7db9fa;
+    --ob-subsys-active-border: #5aa6f9;
+    --ob-nav-bg: #181a1e;
+    --ob-nav-fg: #c6c8ce;
+    --ob-nav-muted: #868b95;
+    --ob-nav-hover: #262a31;
+    --ob-nav-active: #22364d;
+    --ob-nav-active-fg: #7db9fa;
+    --ob-nav-border: #30333a;
+    --ob-table-head-bg: #2a2c32;
+    --ob-table-head-fg: #c6c8ce;
+    --ob-table-border: #3d4048;
+    --ob-row-hover: #292c32;
+    --ob-row-zebra: #23252a;
+    --ob-input-bg: #24262b;
+    --ob-input-fg: #ededf2;
+    --ob-input-border: #444750;
+    --ob-input-readonly-bg: #2c2e33;
+    --ob-input-readonly-fg: #9b9fa8;
+}
+
+html[data-ob-theme="taxi"][data-ob-dark="0"] {
+    color-scheme: light;
+    --ob-bg: #f0f0f0;
+    --ob-surface: #fff;
+    --ob-surface-soft: #f7f7f7;
+    --ob-surface-muted: #efefef;
+    --ob-surface-strong: #e3e3e3;
+    --ob-text: #333;
+    --ob-text-soft: #4d4d4d;
+    --ob-text-muted: #767676;
+    --ob-text-faint: #a6a6a6;
+    --ob-border: #c8c8c8;
+    --ob-border-soft: #e6e6e6;
+    --ob-border-strong: #a0a0a0;
+    --ob-accent: #009646;
+    --ob-accent-hover: #007a3a;
+    --ob-accent-active: #006a32;
+    --ob-accent-soft: #e7f5ec;
+    --ob-accent-soft-hover: #d7eddf;
+    --ob-accent-border: #8fc7a5;
+    --ob-on-accent: #fff;
+    --ob-focus: #facc1f;
+    --ob-success: #00702f;
+    --ob-success-bg: #e8f5ec;
+    --ob-success-border: #a8d5b8;
+    --ob-success-hover-bg: #d9eedf;
+    --ob-success-hover-border: #86c49d;
+    --ob-danger: #b3261e;
+    --ob-danger-hover: #991f18;
+    --ob-danger-bg: #fdeeee;
+    --ob-danger-border: #f3c2bf;
+    --ob-danger-text: #8f1d1d;
+    --ob-warning: #8a5a00;
+    --ob-warning-solid: #d99a00;
+    --ob-warning-bg: #fff6dd;
+    --ob-warning-border: #ecd9a3;
+    --ob-hover-bg: #fef8e0;
+    --ob-hover-border: #facc1f;
+    --ob-selected-bg: #fef2c7;
+    --ob-selected-border: #facc1f;
+    --ob-selected-bar: #facc1f;
+    --ob-selected-shadow: 0 0 0 1px #facc1f;
+    --ob-overlay: rgba(0, 0, 0, .35);
+    --ob-radius: 4px;
+    --ob-radius-sm: 3px;
+    --ob-card-radius: 5px;
+    --ob-font: Arial, "Liberation Sans", "Segoe UI", sans-serif;
+    --ob-fs: 12.5px;
+    --ob-control-h: 28px;
+    --ob-input-h: 30px;
+    --ob-btn-h: 30px;
+    --ob-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    --ob-shadow-sm: none;
+    --ob-shadow-card: none;
+    --ob-shadow-modal: 0 6px 24px rgba(0, 0, 0, .25);
+    --ob-brand-shadow: none;
+    --ob-topbar-bg: #f5f5f5;
+    --ob-topbar-fg: #333;
+    --ob-topbar-muted: #767676;
+    --ob-topbar-border: #c9c9c9;
+    --ob-topbar-input-bg: #fff;
+    --ob-topbar-input-border: #a0a0a0;
+    --ob-topbar-input-fg: #333;
+    --ob-topbar-accent: #007a3a;
+    --ob-topbar-hover: rgba(0, 0, 0, .07);
+    --ob-subsys-bg: #ececec;
+    --ob-subsys-fg: #4d4d4d;
+    --ob-subsys-hover: #f7f7f7;
+    --ob-subsys-active-fg: #006a32;
+    --ob-subsys-active-border: #009646;
+    --ob-nav-bg: #f7f7f7;
+    --ob-nav-fg: #333;
+    --ob-nav-muted: #767676;
+    --ob-nav-hover: #efefef;
+    --ob-nav-active: #e7f5ec;
+    --ob-nav-active-fg: #006a32;
+    --ob-nav-border: #d7d7d7;
+    --ob-table-head-bg: #f2f2f2;
+    --ob-table-head-fg: #4d4d4d;
+    --ob-table-border: #a0a0a0;
+    --ob-row-hover: #fef2c7;
+    --ob-row-zebra: #fafafa;
+    --ob-input-bg: #fff;
+    --ob-input-fg: #333;
+    --ob-input-border: #a0a0a0;
+    --ob-input-readonly-bg: #f5f5f5;
+    --ob-input-readonly-fg: #767676;
+}
+
+html[data-ob-theme="taxi"][data-ob-dark="1"] {
+    color-scheme: dark;
+    --ob-bg: #1f2023;
+    --ob-surface: #26272b;
+    --ob-surface-soft: #2c2e33;
+    --ob-surface-muted: #34363b;
+    --ob-surface-strong: #3e4148;
+    --ob-text: #e6e6e8;
+    --ob-text-soft: #c6c7cc;
+    --ob-text-muted: #9a9ca3;
+    --ob-text-faint: #777a82;
+    --ob-border: #4a4b51;
+    --ob-border-soft: #34353a;
+    --ob-border-strong: #666a73;
+    --ob-accent: #5dbb84;
+    --ob-accent-hover: #6fcf97;
+    --ob-accent-active: #4aa371;
+    --ob-accent-soft: #223a2d;
+    --ob-accent-soft-hover: #2b4838;
+    --ob-accent-border: #3d6e55;
+    --ob-on-accent: #102016;
+    --ob-focus: #facc1f;
+    --ob-success: #6fcf97;
+    --ob-success-bg: #1f352a;
+    --ob-success-border: #2f5a43;
+    --ob-success-hover-bg: #274535;
+    --ob-success-hover-border: #3d7658;
+    --ob-danger: #ff8a80;
+    --ob-danger-hover: #ffa39c;
+    --ob-danger-bg: #3a2224;
+    --ob-danger-border: #6b3a3e;
+    --ob-danger-text: #ffb4ae;
+    --ob-warning: #f3c86a;
+    --ob-warning-solid: #c98f00;
+    --ob-warning-bg: #3a3120;
+    --ob-warning-border: #66542e;
+    --ob-hover-bg: #33352b;
+    --ob-hover-border: #7d742f;
+    --ob-selected-bg: #3d3a26;
+    --ob-selected-border: #facc1f;
+    --ob-selected-bar: #facc1f;
+    --ob-selected-shadow: 0 0 0 1px #facc1f;
+    --ob-overlay: rgba(0, 0, 0, .55);
+    --ob-radius: 4px;
+    --ob-radius-sm: 3px;
+    --ob-card-radius: 5px;
+    --ob-font: Arial, "Liberation Sans", "Segoe UI", sans-serif;
+    --ob-fs: 12.5px;
+    --ob-control-h: 28px;
+    --ob-input-h: 30px;
+    --ob-btn-h: 30px;
+    --ob-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    --ob-shadow-sm: none;
+    --ob-shadow-card: none;
+    --ob-shadow-modal: 0 6px 24px rgba(0, 0, 0, .45);
+    --ob-brand-shadow: none;
+    --ob-topbar-bg: #2a2b2f;
+    --ob-topbar-fg: #e6e6e8;
+    --ob-topbar-muted: #a0a1a8;
+    --ob-topbar-border: #4a4b51;
+    --ob-topbar-input-bg: #34363b;
+    --ob-topbar-input-border: #666a73;
+    --ob-topbar-input-fg: #e6e6e8;
+    --ob-topbar-accent: #6fcf97;
+    --ob-topbar-hover: rgba(255, 255, 255, .08);
+    --ob-subsys-bg: #2a2b2f;
+    --ob-subsys-fg: #c6c7cc;
+    --ob-subsys-hover: #35373c;
+    --ob-subsys-active-fg: #6fcf97;
+    --ob-subsys-active-border: #5dbb84;
+    --ob-nav-bg: #222327;
+    --ob-nav-fg: #c6c7cc;
+    --ob-nav-muted: #8c8f96;
+    --ob-nav-hover: #2e3035;
+    --ob-nav-active: #263d31;
+    --ob-nav-active-fg: #6fcf97;
+    --ob-nav-border: #3a3c42;
+    --ob-table-head-bg: #2c2e33;
+    --ob-table-head-fg: #c6c7cc;
+    --ob-table-border: #4a4b51;
+    --ob-row-hover: #33352b;
+    --ob-row-zebra: #282a2e;
+    --ob-input-bg: #26272b;
+    --ob-input-fg: #e6e6e8;
+    --ob-input-border: #4a4b51;
+    --ob-input-readonly-bg: #2e3035;
+    --ob-input-readonly-fg: #9a9ca3;
+}
+
+/* ── Переключатель темы ───────────────────────────────────────────────── */
+.ob-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid rgba(127, 127, 127, .28);
+    border-radius: 7px;
+    background: rgba(127, 127, 127, .10);
+    color: inherit;
+    font-family: var(--ob-font, system-ui, sans-serif);
+    font-size: 11.5px;
+    line-height: 1;
+    flex: none;
+    user-select: none;
+}
+.ob-theme-switcher button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 4px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: .78;
+}
+.ob-theme-switcher button:hover { background: rgba(127, 127, 127, .16); opacity: 1; }
+.ob-theme-switcher button[aria-pressed="true"] {
+    background: var(--ob-accent);
+    color: var(--ob-on-accent, #fff);
+    opacity: 1;
+    font-weight: 600;
+}
+.ob-theme-switcher button:focus-visible { outline: 2px solid var(--ob-accent); outline-offset: 1px; }
+.ob-theme-switcher .ob-theme-sep { width: 1px; height: 14px; background: rgba(127, 127, 127, .3); margin: 0 2px; }
+.ob-theme-switcher svg { width: 13px; height: 13px; fill: currentColor; display: block; }
+.ob-theme-switcher .ob-theme-dark-toggle { padding: 4px 6px; }
+
+/* ── Переходный слой для захардкоженных цветов в inline-style ───────────
+ * В шаблонах и старом JS ещё остаются цвета из прежней светлой палитры.
+ * Пока они не переведены на var(--ob-*), тема переназначает самые частые
+ * через атрибутные селекторы. Новый код — только на переменных. */
+html[data-ob-theme] [style*="color:#64748b"],
+html[data-ob-theme] [style*="color: #64748b"] { color: var(--ob-text-muted) !important; }
+html[data-ob-theme] [style*="color:#94a3b8"],
+html[data-ob-theme] [style*="color: #94a3b8"] { color: var(--ob-text-faint) !important; }
+html[data-ob-theme] [style*="color:#475569"],
+html[data-ob-theme] [style*="color: #475569"],
+html[data-ob-theme] [style*="color:#334155"],
+html[data-ob-theme] [style*="color: #334155"] { color: var(--ob-text-soft) !important; }
+html[data-ob-theme] [style*="color:#1e293b"],
+html[data-ob-theme] [style*="color: #1e293b"],
+html[data-ob-theme] [style*="color:#0f172a"],
+html[data-ob-theme] [style*="color: #0f172a"],
+html[data-ob-theme] [style*="color:#333"],
+html[data-ob-theme] [style*="color: #333"],
+html[data-ob-theme] [style*="color:#444"],
+html[data-ob-theme] [style*="color: #444"],
+html[data-ob-theme] [style*="color:#555"],
+html[data-ob-theme] [style*="color: #555"] { color: var(--ob-text-soft) !important; }
+html[data-ob-theme] [style*="color:#666"],
+html[data-ob-theme] [style*="color: #666"],
+html[data-ob-theme] [style*="color:#888"],
+html[data-ob-theme] [style*="color: #888"],
+html[data-ob-theme] [style*="color:#777"],
+html[data-ob-theme] [style*="color: #777"],
+html[data-ob-theme] [style*="color:#cbd5e1"],
+html[data-ob-theme] [style*="color: #cbd5e1"] { color: var(--ob-text-muted) !important; }
+html[data-ob-theme] [style*="color:#999"],
+html[data-ob-theme] [style*="color: #999"] { color: var(--ob-text-faint) !important; }
+html[data-ob-theme] [style*="color:#1a4a80"],
+html[data-ob-theme] [style*="color: #1a4a80"],
+html[data-ob-theme] [style*="color:#1a5fa8"],
+html[data-ob-theme] [style*="color: #1a5fa8"],
+html[data-ob-theme] [style*="color:#3b82f6"],
+html[data-ob-theme] [style*="color: #3b82f6"],
+html[data-ob-theme] [style*="color:#2563eb"],
+html[data-ob-theme] [style*="color: #2563eb"],
+html[data-ob-theme] [style*="color:#1d4ed8"],
+html[data-ob-theme] [style*="color: #1d4ed8"] { color: var(--ob-accent) !important; }
+html[data-ob-theme] [style*="color:#dc2626"],
+html[data-ob-theme] [style*="color: #dc2626"],
+html[data-ob-theme] [style*="color:#ef4444"],
+html[data-ob-theme] [style*="color: #ef4444"],
+html[data-ob-theme] [style*="color:#c00"],
+html[data-ob-theme] [style*="color: #c00"],
+html[data-ob-theme] [style*="color:#b91c1c"],
+html[data-ob-theme] [style*="color: #b91c1c"] { color: var(--ob-danger) !important; }
+html[data-ob-theme] [style*="color:#16a34a"],
+html[data-ob-theme] [style*="color: #16a34a"],
+html[data-ob-theme] [style*="color:#22c55e"],
+html[data-ob-theme] [style*="color: #22c55e"],
+html[data-ob-theme] [style*="color:#15803d"],
+html[data-ob-theme] [style*="color: #15803d"],
+html[data-ob-theme] [style*="color:#059669"],
+html[data-ob-theme] [style*="color: #059669"] { color: var(--ob-success) !important; }
+html[data-ob-theme] [style*="color:#f59e0b"],
+html[data-ob-theme] [style*="color: #f59e0b"],
+html[data-ob-theme] [style*="color:#b45309"],
+html[data-ob-theme] [style*="color: #b45309"] { color: var(--ob-warning) !important; }
+
+html[data-ob-theme] [style*="background:#fff;"],
+html[data-ob-theme] [style*="background: #fff;"],
+html[data-ob-theme] [style*="background:#fff"],
+html[data-ob-theme] [style*="background: #fff"],
+html[data-ob-theme] [style*="background-color:#fff"],
+html[data-ob-theme] [style*="background-color: #fff"] { background-color: var(--ob-surface) !important; }
+html[data-ob-theme] [style*="background:#f8fafc"],
+html[data-ob-theme] [style*="background: #f8fafc"],
+html[data-ob-theme] [style*="background:#f9fafb"],
+html[data-ob-theme] [style*="background: #f9fafb"],
+html[data-ob-theme] [style*="background:#f7f8fb"],
+html[data-ob-theme] [style*="background: #f7f8fb"],
+html[data-ob-theme] [style*="background:#fafbfc"],
+html[data-ob-theme] [style*="background: #fafbfc"] { background-color: var(--ob-surface-soft) !important; }
+html[data-ob-theme] [style*="background:#f1f5f9"],
+html[data-ob-theme] [style*="background: #f1f5f9"],
+html[data-ob-theme] [style*="background:#f4f6fb"],
+html[data-ob-theme] [style*="background: #f4f6fb"],
+html[data-ob-theme] [style*="background:#f4f6fa"],
+html[data-ob-theme] [style*="background: #f4f6fa"],
+html[data-ob-theme] [style*="background:#f5f7fa"],
+html[data-ob-theme] [style*="background: #f5f7fa"],
+html[data-ob-theme] [style*="background:#f6f8fb"],
+html[data-ob-theme] [style*="background: #f6f8fb"],
+html[data-ob-theme] [style*="background:#f0f2f5"],
+html[data-ob-theme] [style*="background: #f0f2f5"] { background-color: var(--ob-surface-muted) !important; }
+html[data-ob-theme] [style*="background:#e2e8f0"],
+html[data-ob-theme] [style*="background: #e2e8f0"],
+html[data-ob-theme] [style*="background:#e8ecf2"],
+html[data-ob-theme] [style*="background: #e8ecf2"],
+html[data-ob-theme] [style*="background:#e3e3e3"],
+html[data-ob-theme] [style*="background: #e3e3e3"] { background-color: var(--ob-surface-strong) !important; }
+html[data-ob-theme] [style*="background:#eef2ff"],
+html[data-ob-theme] [style*="background: #eef2ff"],
+html[data-ob-theme] [style*="background:#eef4ff"],
+html[data-ob-theme] [style*="background: #eef4ff"],
+html[data-ob-theme] [style*="background:#f0f4ff"],
+html[data-ob-theme] [style*="background: #f0f4ff"],
+html[data-ob-theme] [style*="background:#dbeafe"],
+html[data-ob-theme] [style*="background: #dbeafe"],
+html[data-ob-theme] [style*="background:#e8eeff"],
+html[data-ob-theme] [style*="background: #e8eeff"],
+html[data-ob-theme] [style*="background:#e0e7ff"],
+html[data-ob-theme] [style*="background: #e0e7ff"] { background-color: var(--ob-accent-soft) !important; }
+html[data-ob-theme] [style*="background:#f0fdf4"],
+html[data-ob-theme] [style*="background: #f0fdf4"],
+html[data-ob-theme] [style*="background:#ecfdf5"],
+html[data-ob-theme] [style*="background: #ecfdf5"],
+html[data-ob-theme] [style*="background:#dcfce7"],
+html[data-ob-theme] [style*="background: #dcfce7"],
+html[data-ob-theme] [style*="background:#d1fae5"],
+html[data-ob-theme] [style*="background: #d1fae5"] { background-color: var(--ob-success-bg) !important; }
+html[data-ob-theme] [style*="background:#fef2f2"],
+html[data-ob-theme] [style*="background: #fef2f2"],
+html[data-ob-theme] [style*="background:#fff0f0"],
+html[data-ob-theme] [style*="background: #fff0f0"],
+html[data-ob-theme] [style*="background:#fee2e2"],
+html[data-ob-theme] [style*="background: #fee2e2"] { background-color: var(--ob-danger-bg) !important; }
+html[data-ob-theme] [style*="background:#fef3c7"],
+html[data-ob-theme] [style*="background: #fef3c7"],
+html[data-ob-theme] [style*="background:#fff7ed"],
+html[data-ob-theme] [style*="background: #fff7ed"],
+html[data-ob-theme] [style*="background:#fffbeb"],
+html[data-ob-theme] [style*="background: #fffbeb"],
+html[data-ob-theme] [style*="background:#fef9c3"],
+html[data-ob-theme] [style*="background: #fef9c3"],
+html[data-ob-theme] [style*="background:#fef7ed"],
+html[data-ob-theme] [style*="background: #fef7ed"] { background-color: var(--ob-warning-bg) !important; }
+html[data-ob-theme] [style*="background:#1a4a80"],
+html[data-ob-theme] [style*="background: #1a4a80"],
+html[data-ob-theme] [style*="background:#1a5fa8"],
+html[data-ob-theme] [style*="background: #1a5fa8"],
+html[data-ob-theme] [style*="background:#2563eb"],
+html[data-ob-theme] [style*="background: #2563eb"],
+html[data-ob-theme] [style*="background:#3b82f6"],
+html[data-ob-theme] [style*="background: #3b82f6"],
+html[data-ob-theme] [style*="background:#2d6cb3"],
+html[data-ob-theme] [style*="background: #2d6cb3"],
+html[data-ob-theme] [style*="background:#0369a1"],
+html[data-ob-theme] [style*="background: #0369a1"],
+html[data-ob-theme] [style*="background:#3070d8"],
+html[data-ob-theme] [style*="background: #3070d8"] { background-color: var(--ob-accent) !important; color: var(--ob-on-accent) !important; }
+html[data-ob-theme] [style*="background:#16a34a"],
+html[data-ob-theme] [style*="background: #16a34a"],
+html[data-ob-theme] [style*="background:#059669"],
+html[data-ob-theme] [style*="background: #059669"] { background-color: var(--ob-success) !important; color: var(--ob-on-accent) !important; }
+html[data-ob-theme] [style*="background:#dc2626"],
+html[data-ob-theme] [style*="background: #dc2626"],
+html[data-ob-theme] [style*="background:#ef4444"],
+html[data-ob-theme] [style*="background: #ef4444"],
+html[data-ob-theme] [style*="background:#c00"],
+html[data-ob-theme] [style*="background: #c00"] { background-color: var(--ob-danger) !important; color: var(--ob-on-accent) !important; }
+html[data-ob-theme] [style*="background:#e8b400"],
+html[data-ob-theme] [style*="background: #e8b400"],
+html[data-ob-theme] [style*="background:#f59e0b"],
+html[data-ob-theme] [style*="background: #f59e0b"] { background-color: var(--ob-warning-solid) !important; color: var(--ob-on-accent) !important; }
+
+html[data-ob-theme] [style*="#e2e8f0"] { border-color: var(--ob-border) !important; }
+html[data-ob-theme] [style*="#eef0f5"] { border-color: var(--ob-border-soft) !important; }
+html[data-ob-theme] [style*="#f1f5f9"] { border-color: var(--ob-border-soft) !important; }
+html[data-ob-theme] [style*="#cbd5e1"],
+html[data-ob-theme] [style*="#d0d7e3"],
+html[data-ob-theme] [style*="#c8d0de"],
+html[data-ob-theme] [style*="#d8dde8"],
+html[data-ob-theme] [style*="#ccd0d8"],
+html[data-ob-theme] [style*="#c8cdd8"],
+html[data-ob-theme] [style*="#d1d5db"],
+html[data-ob-theme] [style*="#ACA899"],
+html[data-ob-theme] [style*="#aca899"],
+html[data-ob-theme] [style*="#c3c9d4"],
+html[data-ob-theme] [style*="#ccc"],
+html[data-ob-theme] [style*="#dde"] { border-color: var(--ob-border-strong) !important; }
+html[data-ob-theme] [style*="#fecaca"],
+html[data-ob-theme] [style*="#fcc"],
+html[data-ob-theme] [style*="#ffb3b3"],
+html[data-ob-theme] [style*="#f5c7c7"] { border-color: var(--ob-danger-border) !important; }
+html[data-ob-theme] [style*="#86efac"],
+html[data-ob-theme] [style*="#a8d8b4"],
+html[data-ob-theme] [style*="#bfe4cd"],
+html[data-ob-theme] [style*="#bbf7d0"],
+html[data-ob-theme] [style*="#a7f3d0"] { border-color: var(--ob-success-border) !important; }
+html[data-ob-theme] [style*="#fde68a"],
+html[data-ob-theme] [style*="#fed7aa"],
+html[data-ob-theme] [style*="#ecd9a3"],
+html[data-ob-theme] [style*="#e8d9a0"] { border-color: var(--ob-warning-border) !important; }
+html[data-ob-theme] [style*="#c7d2fe"],
+html[data-ob-theme] [style*="#c7d8f5"],
+html[data-ob-theme] [style*="#9cbef0"],
+html[data-ob-theme] [style*="#7eaff5"] { border-color: var(--ob-accent-border) !important; }

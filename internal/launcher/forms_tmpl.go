@@ -68,6 +68,9 @@ const tplFormsBase = `
 <head>
 <meta charset="utf-8">
 <title>Управляемые формы — {{.Base.Name}}</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
+<link rel="stylesheet" href="/static/configurator-theme.css">
 <style>
 * {box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;color:#334;background:#f4f6fb}
@@ -109,6 +112,9 @@ table tr:hover{background:#f4f6fb}
     <a href="/bases/{{.Base.ID}}/configurator/forms">Все формы</a>
     {{if .EditingForm}}/ <a href="/bases/{{.Base.ID}}/configurator/forms/edit?entity={{.EditingForm.Entity}}&name={{.EditingForm.Name}}">{{.EditingForm.Entity}}.{{.EditingForm.Name}}</a>{{end}}
   </span>
+  <div class="ob-theme-switcher" data-ob-theme-switcher
+       data-label-dark="{{t $.Lang "Тёмная тема"}}" data-label-light="{{t $.Lang "Светлая тема"}}"
+       data-label-group="{{t $.Lang "Тема оформления"}}"></div>
 </header>
 {{end}}
 `

@@ -24,26 +24,28 @@ const challengeCookie = "onebase_2fa"
 // twoFactorCSS — оформление шага 2FA; повторяет форму входа.
 const twoFactorCSS = `
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f0f0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
-.box{background:#fff;padding:32px 40px;border:1px solid #ccc;border-radius:4px;width:400px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-h2{margin:0 0 8px;color:#1a5fa8;font-size:18px;font-weight:600}
-p.sub{font-size:13px;color:#555;margin-bottom:20px;line-height:1.5}
-label{display:block;font-size:13px;margin-bottom:4px;color:#333;font-weight:500}
-input{width:100%;padding:8px 10px;border:1px solid #bbb;border-radius:3px;font-size:14px;margin-bottom:16px;outline:none;background:#fff}
-input:focus{border-color:#1a5fa8;box-shadow:0 0 0 2px rgba(26,95,168,.15)}
-.btn{width:100%;background:#1a5fa8;color:#fff;border:none;padding:10px;font-size:14px;border-radius:3px;cursor:pointer;font-weight:500}
-.btn:hover{background:#1550a0}
-.err{color:#c00;font-size:13px;margin-bottom:14px;padding:8px;background:#fff0f0;border-radius:3px;border:1px solid #fcc}
+body{font-family:var(--ob-font);font-size:var(--ob-fs);color:var(--ob-text);background:var(--ob-bg);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.box{background:var(--ob-surface);padding:30px 34px;border:1px solid var(--ob-border);border-radius:var(--ob-card-radius);width:400px;max-width:100%;box-shadow:var(--ob-shadow-card)}
+h2{margin:0 0 8px;color:var(--ob-text);font-size:18px;font-weight:650;letter-spacing:-.01em}
+p.sub{font-size:12.5px;color:var(--ob-text-soft);margin-bottom:20px;line-height:1.5}
+label{display:block;font-size:12.5px;margin-bottom:5px;color:var(--ob-text-soft);font-weight:600}
+input{width:100%;padding:8px 10px;border:1px solid var(--ob-input-border);border-radius:var(--ob-radius-sm);font-size:13.5px;margin-bottom:16px;outline:none;background:var(--ob-input-bg);color:var(--ob-input-fg)}
+input:focus{border-color:var(--ob-accent);box-shadow:0 0 0 3px var(--ob-focus)}
+.btn{width:100%;background:var(--ob-accent);color:var(--ob-on-accent);border:1px solid var(--ob-accent);padding:9px;font-size:13.5px;border-radius:var(--ob-radius-sm);cursor:pointer;font-weight:600}
+.btn:hover{background:var(--ob-accent-hover);border-color:var(--ob-accent-hover)}
+.err{color:var(--ob-danger-text);font-size:12.5px;margin-bottom:14px;padding:8px 10px;background:var(--ob-danger-bg);border-radius:var(--ob-radius-sm);border:1px solid var(--ob-danger-border)}
 .qr{text-align:center;margin-bottom:14px}
-.secret{font-family:Consolas,monospace;font-size:14px;letter-spacing:1px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:8px;text-align:center;margin-bottom:16px;word-break:break-all}
-.codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:Consolas,monospace;font-size:15px;margin:14px 0}
-.codes span{background:#f8fafc;border:1px solid #e2e8f0;border-radius:3px;padding:6px;text-align:center}
-.back{display:block;margin-top:14px;font-size:12px;color:#1a5fa8;text-decoration:none;text-align:center}
+.secret{font-family:var(--ob-mono);font-size:14px;letter-spacing:1px;background:var(--ob-surface-soft);border:1px solid var(--ob-border);border-radius:var(--ob-radius-sm);padding:8px;text-align:center;margin-bottom:16px;word-break:break-all}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:var(--ob-mono);font-size:15px;margin:14px 0}
+.codes span{background:var(--ob-surface-soft);border:1px solid var(--ob-border);border-radius:var(--ob-radius-sm);padding:6px;text-align:center}
+.back{display:block;margin-top:14px;font-size:12px;color:var(--ob-accent);text-decoration:none;text-align:center}
 `
 
 var twoFactorTmpl = template.Must(template.New("2fa").Parse(`<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Подтверждение входа — onebase</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <style>` + twoFactorCSS + `</style></head>
 <body>
 <div class="box">
@@ -62,6 +64,8 @@ var twoFactorTmpl = template.Must(template.New("2fa").Parse(`<!DOCTYPE html>
 var twoFactorEnrollTmpl = template.Must(template.New("2fa-enroll").Parse(`<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Настройка второго фактора — onebase</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <style>` + twoFactorCSS + `</style></head>
 <body>
 <div class="box">
@@ -82,6 +86,8 @@ var twoFactorEnrollTmpl = template.Must(template.New("2fa-enroll").Parse(`<!DOCT
 var twoFactorBindTmpl = template.Must(template.New("2fa-bind").Parse(`<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Код привязки — onebase</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <style>` + twoFactorCSS + `</style></head>
 <body>
 <div class="box">
@@ -100,6 +106,8 @@ var twoFactorBindTmpl = template.Must(template.New("2fa-bind").Parse(`<!DOCTYPE 
 var backupCodesTmpl = template.Must(template.New("2fa-codes").Parse(`<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Резервные коды — onebase</title>
+<script src="/vendor/theme/theme.js"></script>
+<link rel="stylesheet" href="/vendor/theme/theme.css">
 <style>` + twoFactorCSS + `</style></head>
 <body>
 <div class="box">
