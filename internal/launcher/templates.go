@@ -18,105 +18,7 @@ const tplLauncherHead = `
 <head>
 <meta charset="utf-8">
 <title>{{.Title}}</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-/* колонка: тулбар — необязательный баннер результата операции — содержимое */
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:13px;background:#ECE9D8;min-height:100vh;display:flex;flex-direction:column}
-
-/* toolbar */
-.toolbar{background:linear-gradient(to bottom,#F5F4EE,#DDD9C7);border-bottom:1px solid #ACA899;padding:4px 6px;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
-.tbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid #ACA899;border-radius:2px;background:linear-gradient(to bottom,#F5F4EE,#E0DDD2);cursor:pointer;font-size:12px;color:#333;text-decoration:none;white-space:nowrap}
-.tbtn:hover{background:linear-gradient(to bottom,#EAF3FF,#C5DCFF);border-color:#7EAFF5}
-.tbtn.danger:hover{background:linear-gradient(to bottom,#FFE8E8,#FFBFBF);border-color:#FF9090}
-.tbtn svg{width:16px;height:16px}
-.tbtn-sep{width:1px;background:#ACA899;height:24px;margin:0 4px}
-.close-policy-setting{display:inline-flex;align-items:center;gap:5px;margin:0 4px;font-size:11px;color:#555;white-space:nowrap}
-.close-policy-setting select{max-width:150px;padding:3px 5px;border:1px solid #ACA899;border-radius:2px;background:#fff;color:#333;font-size:11px}
-.close-policy-status{max-width:180px;font-size:11px;color:#166534;white-space:normal}
-.close-policy-status.error{color:#b91c1c}
-/* отметка о доступной версии платформы: заметная, но не кричащая — на канале
-   build сборки выходят по нескольку раз в день */
-.upd-badge{background:linear-gradient(to bottom,#EAF7EC,#C9E9CF);border-color:#7FBF8C;color:#166534;font-weight:600}
-.upd-badge:hover{background:linear-gradient(to bottom,#DCF3E1,#B4DFBC);border-color:#5AA96A}
-.upd-card{background:#fff;border:1px solid #ACA899;border-radius:2px;padding:14px;max-width:760px}
-.upd-note{background:#FFF9E6;border:1px solid #E8D9A0;border-radius:2px;padding:8px 10px;font-size:12px;color:#6b5a1e;margin-bottom:8px}
-.upd-avail{background:#EAF7EC;border:1px solid #A8D8B4;border-radius:2px;padding:8px 10px;font-size:12px;color:#166534}
-.upd-notes{margin-top:8px;padding:8px 10px;background:#F7F7F4;border:1px solid #E0DDD2;border-radius:2px;font-size:11px;line-height:1.45;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-/* Текст ошибки запуска: моноширинный (это вывод программы), выделяемый и
-   прокручиваемый — его показывают разработчику, значит его надо уметь
-   скопировать, а не пересказать по памяти (#1067). */
-.err-pre{margin:0 0 10px;padding:8px 10px;background:#F7F7F4;border:1px solid #E0DDD2;border-radius:2px;font:12px/1.45 Consolas,'Courier New',monospace;color:#333;max-height:40vh;overflow:auto;white-space:pre-wrap;word-break:break-word;user-select:text}
-
-/* main layout */
-.content{display:flex;flex:1;min-height:0}
-
-/* баннер результата операции, выполненной навигацией (см. flash.go) */
-.flash{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid #ACA899;font-size:12px;line-height:1.45;max-height:30vh;overflow-y:auto}
-.flash-error{background:#fff0f0;border-bottom-color:#ffb3b3;color:#8b0000}
-.flash-warning{background:#FFF9E6;border-bottom-color:#E8D9A0;color:#6b5a1e}
-.flash-text{flex:1;white-space:pre-wrap;word-break:break-word}
-.flash-close{flex-shrink:0;color:inherit;text-decoration:none;opacity:.6;font-size:13px;padding:0 2px}
-.flash-close:hover{opacity:1}
-.list-panel{flex:1;padding:8px;overflow-y:auto}
-.info-panel{width:240px;background:#F5F4EE;border-left:1px solid #ACA899;padding:10px;font-size:12px;color:#555}
-
-/* base items */
-.base-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;margin-bottom:2px;border:1px solid transparent;border-radius:2px;cursor:pointer;background:#fff;transition:border-color .1s}
-.base-item:hover{border-color:#7EAFF5;background:#EAF3FF}
-.base-item.selected{border-color:#3070D8;background:#D5E3FF}
-.base-item.running .status-dot{background:#22c55e}
-.base-dot{width:20px;height:20px;border-radius:3px;background:#1a5fa8;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.base-dot svg{width:13px;height:13px;fill:#fff}
-.base-name{font-weight:600;font-size:13px;color:#1a1a1a}
-.base-sub{font-size:11px;color:#666;margin-top:2px;word-break:break-all}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#aaa;margin-right:4px;flex-shrink:0;margin-top:4px}
-
-/* status badge */
-.badge{display:inline-block;padding:1px 6px;border-radius:10px;font-size:11px;font-weight:600}
-.badge-run{background:#dcfce7;color:#16a34a}
-.badge-stop{background:#f1f5f9;color:#64748b}
-
-/* forms */
-.form-page{max-width:560px;margin:20px auto;background:#fff;border:1px solid #ACA899;padding:24px;border-radius:2px}
-.form-page h2{font-size:16px;font-weight:600;margin-bottom:18px;color:#1a1a1a;border-bottom:1px solid #e2e8f0;padding-bottom:10px}
-.fg{margin-bottom:14px}
-.fg label{display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#444}
-.fg input,.fg select{width:100%;padding:6px 8px;border:1px solid #ACA899;border-radius:2px;font-size:13px;outline:none;background:#fff}
-.fg input:focus,.fg select:focus{border-color:#3070D8;box-shadow:0 0 0 2px rgba(48,112,216,.15)}
-.input-browse{display:flex;gap:4px}.input-browse input{flex:1}
-.btn-browse{flex-shrink:0;padding:6px 10px;border:1px solid #ACA899;border-radius:2px;background:linear-gradient(to bottom,#F5F4EE,#E0DDD2);cursor:pointer;font-size:13px;white-space:nowrap}
-.btn-browse:hover{background:linear-gradient(to bottom,#EAF3FF,#C5DCFF);border-color:#7EAFF5}
-.fg .hint{font-size:11px;color:#888;margin-top:3px}
-.form-row{display:flex;gap:12px}
-.form-row .fg{flex:1}
-.cbrow{display:flex;align-items:center;gap:6px;margin-bottom:14px}
-.cbrow input{width:auto}
-.form-btns{display:flex;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
-.btn-ok{background:#1a5fa8;color:#fff;border:1px solid #1a5fa8;padding:6px 16px;border-radius:2px;cursor:pointer;font-size:13px}
-.btn-ok:hover{background:#1550a0}
-.btn-cancel{background:#f5f4ee;color:#333;border:1px solid #ACA899;padding:6px 16px;border-radius:2px;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
-.btn-cancel:hover{background:#e8e6dc}
-.err{background:#fff0f0;border:1px solid #ffb3b3;color:#c00;padding:8px 10px;border-radius:2px;margin-bottom:12px;font-size:13px}
-.btn-danger{background:#b91c1c;color:#fff;border:1px solid #b91c1c;padding:6px 16px;border-radius:2px;cursor:pointer;font-size:13px}
-.btn-danger:hover{background:#991b1b}
-
-/* modal (диалог закрытия окна) */
-.modal-back{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:100;overflow-y:auto;padding:20px}
-.modal{background:#fff;border:1px solid #ACA899;border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:520px;max-width:100%;max-height:calc(100vh - 40px);overflow-y:auto;padding:18px 20px;outline:none}
-.modal h3{font-size:14px;font-weight:600;margin-bottom:12px}
-.modal p{font-size:12px;color:#444;margin-bottom:10px;line-height:1.45}
-.modal ul{margin:0 0 10px 20px;font-size:12px;color:#333;max-height:180px;overflow-y:auto;padding-right:8px}
-.modal label{font-size:12px;color:#555;display:flex;align-items:center;gap:6px}
-.modal label input{width:auto}
-.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.modal-error{background:#fff0f0;border:1px solid #ffb3b3;color:#8b0000;padding:10px;border-radius:2px}
-.modal-error p{color:#8b0000;margin:0}
-
-/* result pages */
-.result-page{max-width:640px;margin:20px auto;background:#fff;border:1px solid #ACA899;padding:20px;border-radius:2px}
-.result-page h2{font-size:15px;margin-bottom:12px;font-weight:600}
-pre{background:#1e1e1e;color:#d4d4d4;padding:14px;border-radius:2px;font-size:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:400px;overflow-y:auto}
-</style>
+<link rel="stylesheet" href="/static/launcher.css">
 </head>
 <body>
 {{end}}
@@ -125,76 +27,75 @@ pre{background:#1e1e1e;color:#d4d4d4;padding:14px;border-radius:2px;font-size:12
 const tplIndex = `
 {{define "page-index"}}
 {{template "lhead" .}}
-<div class="toolbar" id="launcher-toolbar">
-  {{if .Selected}}
-  <a class="tbtn" href="/bases/{{.Selected.ID}}/start" onclick="return startBase(this,'{{.Selected.ID}}')">
-    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> {{t $.Lang "Предприятие"}}
-  </a>
-  <div style="position:relative;display:flex">
-    <a class="tbtn" href="/bases/{{.Selected.ID}}/start-isolated" onclick="return startIsolated(this,'{{.Selected.ID}}','')" title="{{t $.Lang "Отдельное окно с изолированным профилем — можно войти под другим пользователем"}}" style="border-top-right-radius:0;border-bottom-right-radius:0">
-      <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg> {{t $.Lang "Новое окно"}}
-    </a>
-    <a class="tbtn" href="#" onclick="return toggleIsoMenu(event)" title="{{t $.Lang "Выбрать способ открытия"}}" style="padding-left:5px;padding-right:5px;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px">▾</a>
-    <div id="iso-menu" style="display:none;position:absolute;top:100%;left:0;z-index:50;background:#fff;border:1px solid #ACA899;border-radius:2px;box-shadow:0 3px 10px rgba(0,0,0,.15);min-width:230px">
-      {{if .NativeOK}}<a href="#" onclick="return startIsolated(this,'{{.Selected.ID}}','native')" style="display:block;padding:7px 12px;font-size:12px;color:#333;text-decoration:none">{{t $.Lang "Нативное окно"}}</a>{{end}}
-      <a href="#" onclick="return startIsolated(this,'{{.Selected.ID}}','browser')" style="display:block;padding:7px 12px;font-size:12px;color:#333;text-decoration:none">{{t $.Lang "Окно браузера (Edge/Chrome)"}}</a>
+<div class="launcher-header" id="launcher-toolbar">
+  <div class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5 3.5 7v10L12 21.5l8.5-4.5V7L12 2.5Zm0 2.2 5.9 3.1L12 10.9 6.1 7.8 12 4.7Zm-6.5 4.8 5.5 2.9v7.2l-5.5-2.9V9.5Zm7.5 10.1v-7.2l5.5-2.9v7.2l-5.5 2.9Z"/></svg>
+      </span>
+      <span class="brand-title">{{.Title}}</span>
+    </div>
+    <div class="appbar-actions">
+      {{/* with, а не if: у части рендер-тестов данных об обновлении нет вовсе */}}
+      {{with .Update}}{{if .Enabled}}
+      <a class="tbtn{{if .ShowBadge}} upd-badge{{end}}" href="/updates"
+         title="{{if .ShowBadge}}{{t $.Lang "Доступна новая версия платформы"}}{{else}}{{t $.Lang "Обновление платформы"}}{{end}}">
+        <svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v8h-6v-8H4z"/></svg>{{if .ShowBadge}} {{.LatestTag}}{{else}} {{t $.Lang "Обновление платформы"}}{{end}}
+      </a>
+      {{end}}{{end}}
+      <a class="tbtn" href="/report-problem{{if .Selected}}?base={{.Selected.ID}}{{end}}" title="{{t $.Lang "Собрать отчёт об ошибке одним файлом"}}">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-2.81a5.99 5.99 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.02 6.02 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63A5.99 5.99 0 0 0 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81a6 6 0 0 0 10.38 0H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg> {{t $.Lang "Сообщить об ошибке"}}
+      </a>
+      <a class="tbtn tbtn-danger" href="/killall{{if .Selected}}?sel={{.Selected.ID}}{{end}}" onclick="return confirmKillAll(this)" title="{{t $.Lang "Остановить все базы"}}">
+        <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg> {{t $.Lang "Стоп всё"}}
+      </a>
+      <a class="tbtn danger" href="/quit" onclick="return quitLauncher()" title="{{t $.Lang "Завершить лаунчер"}}" aria-label="{{t $.Lang "Завершить лаунчер"}}">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </a>
     </div>
   </div>
-  {{if not .Selected.Client}}
-  <a class="tbtn" href="/bases/{{.Selected.ID}}/configurator">
-    <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/><path d="M6 13h5v4H6zm6-6h4v3h-4zm0 4h4v6h-4zM6 7h5v5H6z"/></svg> {{t $.Lang "Конфигуратор"}}
-  </a>
-  {{end}}
-  {{if and .Selected.Running (not .Selected.Client)}}
-  <a class="tbtn danger" href="/bases/{{.Selected.ID}}/stop" onclick="return doPost(this)">
-    <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg> {{t $.Lang "Остановить"}}
-  </a>
-  {{end}}
-  <div class="tbtn-sep"></div>
-  {{end}}
-  <a class="tbtn" href="/bases/new">
-    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> {{t $.Lang "Добавить"}}
-  </a>
-  <div style="flex:1"></div>
-  <a class="tbtn" href="/report-problem{{if .Selected}}?base={{.Selected.ID}}{{end}}" title="{{t $.Lang "Собрать отчёт об ошибке одним файлом"}}">
-    <svg viewBox="0 0 24 24"><path d="M20 8h-2.81a5.99 5.99 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.02 6.02 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63A5.99 5.99 0 0 0 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81a6 6 0 0 0 10.38 0H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg> {{t $.Lang "Сообщить об ошибке"}}
-  </a>
-  <label class="close-policy-setting" title="{{t $.Lang "Что делать с работающими базами при закрытии"}}">
-    <span>{{t $.Lang "При закрытии:"}}</span>
-    <select id="close-policy-setting" aria-label="{{t $.Lang "Поведение при закрытии"}}" onchange="return setClosePolicyFromToolbar(this)">
-      <option value="ask">{{t $.Lang "Спрашивать"}}</option>
-      <option value="background">{{t $.Lang "Оставлять в фоне"}}</option>
-      <option value="stop">{{t $.Lang "Останавливать все"}}</option>
-    </select>
-  </label>
-  <span id="close-policy-setting-status" class="close-policy-status" role="status" aria-live="polite"></span>
-  <a class="tbtn danger" href="/killall{{if .Selected}}?sel={{.Selected.ID}}{{end}}" onclick="return confirmKillAll(this)" title="{{t $.Lang "Остановить все базы"}}">
-    <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg> {{t $.Lang "Стоп всё"}}
-  </a>
-  {{/* with, а не if: у части рендер-тестов данных об обновлении нет вовсе */}}
-  {{with .Update}}{{if .Enabled}}
-  <a class="tbtn{{if .ShowBadge}} upd-badge{{end}}" href="/updates"
-     title="{{if .ShowBadge}}{{t $.Lang "Доступна новая версия платформы"}}{{else}}{{t $.Lang "Обновление платформы"}}{{end}}">
-    <svg viewBox="0 0 24 24"><path d="M12 4l8 8h-5v8h-6v-8H4z"/></svg>{{if .ShowBadge}} {{.LatestTag}}{{end}}
-  </a>
-  {{end}}{{end}}
-  <a class="tbtn danger" href="/quit" onclick="return quitLauncher()" title="{{t $.Lang "Завершить лаунчер"}}">
-    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-  </a>
-  {{if .Selected}}
-  <a class="tbtn" href="/bases/{{.Selected.ID}}/move?dir=up" onclick="return doPost(this)" title="{{t $.Lang "Переместить вверх"}}">
-    <svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>
-  </a>
-  <a class="tbtn" href="/bases/{{.Selected.ID}}/move?dir=down" onclick="return doPost(this)" title="{{t $.Lang "Переместить вниз"}}">
-    <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-  </a>
-  <a class="tbtn" href="/bases/{{.Selected.ID}}/edit">
-    <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> {{t $.Lang "Изменить"}}
-  </a>
-  <a class="tbtn danger" href="/bases/{{.Selected.ID}}/delete" onclick="return confirm('Удалить базу «{{.Selected.Name}}»?') && doPost(this)">
-    <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg> {{t $.Lang "Удалить"}}
-  </a>
-  {{end}}
+  <div class="toolbar">
+    {{if .Selected}}
+    <a class="tbtn tbtn-primary" href="/bases/{{.Selected.ID}}/start" onclick="return startBase(this,'{{.Selected.ID}}')">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> {{t $.Lang "Предприятие"}}
+    </a>
+    <div class="tb-split">
+      <a class="tbtn" href="/bases/{{.Selected.ID}}/start-isolated" onclick="return startIsolated(this,'{{.Selected.ID}}','')" title="{{t $.Lang "Отдельное окно с изолированным профилем — можно войти под другим пользователем"}}">
+        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg> {{t $.Lang "Новое окно"}}
+      </a>
+      <a class="tbtn" href="#" onclick="return toggleIsoMenu(event)" title="{{t $.Lang "Выбрать способ открытия"}}" aria-label="{{t $.Lang "Выбрать способ открытия"}}">▾</a>
+      <div id="iso-menu">
+        {{if .NativeOK}}<a href="#" onclick="return startIsolated(this,'{{.Selected.ID}}','native')">{{t $.Lang "Нативное окно"}}</a>{{end}}
+        <a href="#" onclick="return startIsolated(this,'{{.Selected.ID}}','browser')">{{t $.Lang "Окно браузера (Edge/Chrome)"}}</a>
+      </div>
+    </div>
+    {{if not .Selected.Client}}
+    <a class="tbtn" href="/bases/{{.Selected.ID}}/configurator">
+      <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/><path d="M6 13h5v4H6zm6-6h4v3h-4zm0 4h4v6h-4zM6 7h5v5H6z"/></svg> {{t $.Lang "Конфигуратор"}}
+    </a>
+    {{end}}
+    {{if and .Selected.Running (not .Selected.Client)}}
+    <a class="tbtn tbtn-danger" href="/bases/{{.Selected.ID}}/stop" onclick="return doPost(this)">
+      <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg> {{t $.Lang "Остановить"}}
+    </a>
+    {{end}}
+    <div class="tbtn-sep"></div>
+    {{end}}
+    <a class="tbtn" href="/bases/new">
+      <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> {{t $.Lang "Добавить"}}
+    </a>
+    <div class="tb-spacer"></div>
+    <label class="close-policy-setting" title="{{t $.Lang "Что делать с работающими базами при закрытии"}}">
+      <svg class="close-policy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 8l4 4-4 4M9 12h10"/></svg>
+      <span class="close-policy-label">{{t $.Lang "При закрытии:"}}</span>
+      <select id="close-policy-setting" aria-label="{{t $.Lang "Поведение при закрытии"}}" onchange="return setClosePolicyFromToolbar(this)">
+        <option value="ask">{{t $.Lang "Спрашивать"}}</option>
+        <option value="background">{{t $.Lang "Оставлять в фоне"}}</option>
+        <option value="stop">{{t $.Lang "Останавливать все"}}</option>
+      </select>
+    </label>
+    <span id="close-policy-setting-status" class="close-policy-status" role="status" aria-live="polite"></span>
+  </div>
 </div>
 
 {{if .FlashText}}
@@ -211,9 +112,9 @@ const tplIndex = `
 <div class="base-item {{if $.Selected}}{{if eq .ID $.Selected.ID}}selected{{end}}{{end}} {{if .Running}}running{{end}}"
      onclick="selectBase('{{.ID}}')">
   <div class="base-dot"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg></div>
-  <div style="flex:1;min-width:0">
+  <div class="base-main">
     <div class="base-name">
-      <span class="status-dot"></span>{{.Name}}
+      <span class="status-dot"></span><span class="base-title">{{.Name}}</span>
       {{if .Client}}
         {{if .Running}}<span class="badge badge-run">{{t $.Lang "сервер отвечает"}}</span>{{else}}<span class="badge badge-stop">{{t $.Lang "сервер не отвечает"}}</span>{{end}}
       {{else}}
@@ -221,51 +122,65 @@ const tplIndex = `
       {{end}}
     </div>
     {{if .Client}}
-    <div class="base-sub">🖧 {{t $.Lang "Подключение к серверу"}}</div>
-    <div class="base-sub">{{.ServerURL}}</div>
+    <div class="base-sub"><span class="base-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/></svg></span><span>{{t $.Lang "Подключение к серверу"}}</span></div>
+    <div class="base-sub"><span class="base-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11 6.3M14 11a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7L13 17.7"/></svg></span><span>{{.ServerURL}}</span></div>
     {{else}}
     <div class="base-sub">
-      {{if eq .ConfigSource "file"}}📁 {{.Path}}{{else}}🗄 {{t $.Lang "В базе данных"}}{{end}}
+      <span class="base-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v10A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5Z"/></svg></span>
+      <span>{{if eq .ConfigSource "file"}}{{.Path}}{{else}}{{t $.Lang "В базе данных"}}{{end}}</span>
     </div>
-    <div class="base-sub">{{if eq .DBType "sqlite"}}💾 {{.DBPath}}{{else}}{{maskDSN .DB}}{{end}} · :{{.Port}}</div>
+    <div class="base-sub">{{if eq .DBType "sqlite"}}<span class="base-icon base-icon-sqlite" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5M9 13h6M9 17h4"/></svg></span><span>{{.DBPath}}</span>{{else}}<span class="base-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span>{{maskDSN .DB}}</span>{{end}}<span class="base-port">:{{.Port}}</span></div>
     {{end}}
   </div>
 </div>
 {{end}}
 {{else}}
-<div style="text-align:center;padding:60px 20px;color:#999">
-  <div style="font-size:40px;margin-bottom:12px">🗄</div>
-  <div style="font-size:14px;margin-bottom:6px;font-weight:600">{{t $.Lang "Нет информационных баз"}}</div>
-  <div style="font-size:12px">{{t $.Lang "Нажмите «Добавить» для создания первой базы"}}</div>
+<div class="empty-state">
+  <div class="empty-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+  <div class="empty-title">{{t $.Lang "Нет информационных баз"}}</div>
+  <div class="empty-hint">{{t $.Lang "Нажмите «Добавить» для создания первой базы"}}</div>
 </div>
 {{end}}
 </div>
 
 {{if .Selected}}
 <div class="info-panel">
-  {{if .Selected.LogoBase64}}<div style="text-align:center;margin-bottom:8px"><img src="{{.Selected.LogoBase64}}" alt="Logo" style="max-height:80px;max-width:220px"></div>{{end}}
-  <div style="font-weight:600;margin-bottom:8px;font-size:12px">{{.Selected.Name}}</div>
-  <table style="width:100%;border-collapse:collapse">
-  {{if .Selected.AppName}}<tr><td style="color:#888;padding:2px 0;width:90px">{{t $.Lang "Конфигурация"}}</td><td>{{.Selected.AppName}}</td></tr>{{end}}
-  {{if .Selected.AppVersion}}<tr><td style="color:#888;padding:2px 0">{{t $.Lang "Версия"}}</td><td>{{.Selected.AppVersion}}</td></tr>{{end}}
-  <tr><td style="color:#888;padding:2px 0;width:90px">{{t $.Lang "Режим"}}</td><td>{{if eq .Selected.ConfigSource "database"}}{{t $.Lang "База данных"}}{{else}}{{t $.Lang "Файлы"}}{{end}}</td></tr>
+  {{if .Selected.LogoBase64}}<div class="info-logo"><img src="{{.Selected.LogoBase64}}" alt="Logo"></div>{{end}}
+  <div class="info-name">{{.Selected.Name}}</div>
+  <div class="info-toolbar">
+    <a class="btn-mini" href="/bases/{{.Selected.ID}}/move?dir=up" onclick="return doPost(this)" title="{{t $.Lang "Переместить вверх"}}" aria-label="{{t $.Lang "Переместить вверх"}}">
+      <svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>
+    </a>
+    <a class="btn-mini" href="/bases/{{.Selected.ID}}/move?dir=down" onclick="return doPost(this)" title="{{t $.Lang "Переместить вниз"}}" aria-label="{{t $.Lang "Переместить вниз"}}">
+      <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+    </a>
+    <span class="tb-spacer"></span>
+    <a class="btn-mini" href="/bases/{{.Selected.ID}}/edit">
+      <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> {{t $.Lang "Изменить"}}
+    </a>
+    <a class="btn-mini btn-mini-danger" href="/bases/{{.Selected.ID}}/delete" onclick="return confirm('Удалить базу «{{.Selected.Name}}»?') && doPost(this)">
+      <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg> {{t $.Lang "Удалить"}}
+    </a>
+  </div>
+  <table class="info-table">
+  {{if .Selected.AppName}}<tr><td>{{t $.Lang "Конфигурация"}}</td><td>{{.Selected.AppName}}</td></tr>{{end}}
+  {{if .Selected.AppVersion}}<tr><td>{{t $.Lang "Версия"}}</td><td>{{.Selected.AppVersion}}</td></tr>{{end}}
+  <tr><td>{{t $.Lang "Режим"}}</td><td>{{if eq .Selected.ConfigSource "database"}}{{t $.Lang "База данных"}}{{else}}{{t $.Lang "Файлы"}}{{end}}</td></tr>
   {{if eq .Selected.ConfigSource "file"}}
-  <tr><td style="color:#888;padding:2px 0">{{t $.Lang "Путь"}}</td><td style="word-break:break-all">{{.Selected.Path}}</td></tr>
+  <tr><td>{{t $.Lang "Путь"}}</td><td>{{.Selected.Path}}</td></tr>
   {{end}}
   {{if eq .Selected.DBType "sqlite"}}
-  <tr><td style="color:#888;padding:2px 0">{{t $.Lang "Файл базы"}}</td><td style="word-break:break-all">{{.Selected.DBPath}}</td></tr>
+  <tr><td>{{t $.Lang "Файл базы"}}</td><td>{{.Selected.DBPath}}</td></tr>
   {{end}}
-  <tr><td style="color:#888;padding:2px 0">{{t $.Lang "Порт"}}</td><td>:{{.Selected.Port}}</td></tr>
-  <tr><td style="color:#888;padding:2px 0">{{t $.Lang "Состояние"}}</td><td>{{if .Selected.Running}}<span style="color:#16a34a;font-weight:600">{{t $.Lang "Работает"}}</span>{{else}}<span style="color:#888">{{t $.Lang "Остановлена"}}</span>{{end}}</td></tr>
-  {{if not .Selected.LastOpened.IsZero}}<tr><td style="color:#888;padding:2px 0">{{t $.Lang "Открыта"}}</td><td>{{.Selected.LastOpened.Format "02.01.2006"}}</td></tr>{{end}}
+  <tr><td>{{t $.Lang "Порт"}}</td><td>:{{.Selected.Port}}</td></tr>
+  <tr><td>{{t $.Lang "Состояние"}}</td><td>{{if .Selected.Running}}<span class="info-state-run">{{t $.Lang "Работает"}}</span>{{else}}<span class="info-state-stop">{{t $.Lang "Остановлена"}}</span>{{end}}</td></tr>
+  {{if not .Selected.LastOpened.IsZero}}<tr><td>{{t $.Lang "Открыта"}}</td><td>{{.Selected.LastOpened.Format "02.01.2006"}}</td></tr>{{end}}
   </table>
+  <div class="info-actions">
   {{if .Selected.Running}}
-  <div style="margin-top:12px">
-    <a href="{{.BaseURL}}" target="_blank" style="font-size:12px;color:#1a5fa8">{{t $.Lang "Открыть в браузере"}} ↗</a>
-  </div>
+    <a class="info-link" href="{{.BaseURL}}" target="_blank">{{t $.Lang "Открыть в браузере"}} ↗</a>
   {{end}}
-  <div style="margin-top:12px">
-    <a href="#" onclick="return cleanProfiles('{{.Selected.ID}}')" style="font-size:11px;color:#94a3b8">{{t $.Lang "Очистить изолированные профили"}}</a>
+    <a class="info-muted-link" href="#" onclick="return cleanProfiles('{{.Selected.ID}}')">{{t $.Lang "Очистить изолированные профили"}}</a>
   </div>
 </div>
 {{end}}
@@ -1234,7 +1149,7 @@ const tplForm = `
       <label>{{t $.Lang "Путь к папке конфигурации"}}</label>
       <div class="input-browse">
         <input id="inp-path" name="path" value="{{.Base.Path}}" placeholder="/home/user/my-app" onblur="autoFillSQLitePath(this.value)">
-        <button type="button" class="btn-browse" onclick="pickDir('inp-path','Выберите папку конфигурации')">📁</button>
+        <button type="button" class="btn-browse" onclick="pickDir('inp-path','Выберите папку конфигурации')" title="Выберите папку конфигурации" aria-label="Выберите папку конфигурации"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v10A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5Z"/></svg></button>
       </div>
       <div class="hint">{{t $.Lang "Папка должна содержать catalogs/, documents/ и т.д."}}</div>
     </div>
@@ -1255,7 +1170,7 @@ const tplForm = `
       <label>{{t $.Lang "Путь к файлу SQLite"}}</label>
       <div class="input-browse">
         <input id="inp-dbpath" name="db_path" value="{{.Base.DBPath}}" placeholder="C:\onebase\mydb.db" onblur="normalizeDBPath('inp-dbpath')">
-        <button type="button" class="btn-browse" onclick="pickSQLiteDir('inp-dbpath')">📁</button>
+        <button type="button" class="btn-browse" onclick="pickSQLiteDir('inp-dbpath')" title="Выберите папку для файла базы данных" aria-label="Выберите папку для файла базы данных"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v10A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5Z"/></svg></button>
       </div>
       <div class="hint">{{t $.Lang "Файл будет создан, если не существует. Расширение .db рекомендуется."}}</div>
     </div>
@@ -1336,7 +1251,7 @@ function pickDir(inputId, title) {
   var btn = event.target;
   var cur = document.getElementById(inputId).value || '';
   btn.disabled = true;
-  btn.textContent = '...';
+  btn.classList.add('is-loading');
   fetch('/browse-dir?title=' + encodeURIComponent(title) + '&initial_path=' + encodeURIComponent(cur))
     .then(function(r){ return r.json(); })
     .then(function(d){
@@ -1345,7 +1260,7 @@ function pickDir(inputId, title) {
       // Автозаполнение пути SQLite при выборе папки конфигурации
       autoFillSQLitePath(d.path);
     })
-    .finally(function(){ btn.disabled = false; btn.textContent = '📁'; });
+    .finally(function(){ btn.disabled = false; btn.classList.remove('is-loading'); });
 }
 function autoFillSQLitePath(configPath) {
   var dbType = document.querySelector('select[name=db_type]');
@@ -1361,20 +1276,20 @@ function autoFillSQLitePath(configPath) {
 function pickFile(inputId, title, filter) {
   var btn = event.target;
   btn.disabled = true;
-  btn.textContent = '...';
+  btn.classList.add('is-loading');
   fetch('/browse-file?title=' + encodeURIComponent(title) + '&filter=' + encodeURIComponent(filter))
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (d.path) document.getElementById(inputId).value = d.path;
     })
-    .finally(function(){ btn.disabled = false; btn.textContent = '📁'; });
+    .finally(function(){ btn.disabled = false; btn.classList.remove('is-loading'); });
 }
 function pickSQLiteDir(inputId) {
   var btn = event.target;
   var cur = document.getElementById(inputId).value || '';
   var dir = cur.replace(/\\[^\\]+$/, '');
   btn.disabled = true;
-  btn.textContent = '...';
+  btn.classList.add('is-loading');
   fetch('/browse-dir?title=' + encodeURIComponent('Выберите папку для файла базы данных') + '&initial_path=' + encodeURIComponent(dir))
     .then(function(r){ return r.json(); })
     .then(function(d){
@@ -1384,7 +1299,7 @@ function pickSQLiteDir(inputId) {
       var sep = d.path.slice(-1) === '\\' ? '' : '\\';
       document.getElementById(inputId).value = d.path + sep + name + '.db';
     })
-    .finally(function(){ btn.disabled = false; btn.textContent = '📁'; });
+    .finally(function(){ btn.disabled = false; btn.classList.remove('is-loading'); });
 }
 // При потере фокуса нормализуем путь так же, как делает сервер:
 // если введена папка (без расширения / со слэшем на конце) — добавляем <имя>.db.
@@ -1464,7 +1379,7 @@ const tplUpdates = `
             {{t $.Lang "Канал предлагает версию"}} <b>{{.U.LatestTag}}</b> — {{t $.Lang "это переключение канала, а не более новая сборка"}}
           {{end}}
           {{if not .U.LatestAt.IsZero}}<span style="color:#888"> · {{.U.LatestAt.Local.Format "02.01.2006 15:04"}}</span>{{end}}
-          {{if .U.LatestURL}} · <a href="{{.U.LatestURL}}" target="_blank" style="color:#1a5fa8">{{t $.Lang "страница выпуска"}} ↗</a>{{end}}
+          {{if .U.LatestURL}} · <a href="{{.U.LatestURL}}" target="_blank" >{{t $.Lang "страница выпуска"}} ↗</a>{{end}}
         </div>
         {{if .U.LatestNotes}}<pre class="upd-notes">{{.U.LatestNotes}}</pre>{{end}}
       {{else if .U.CurrentRecognized}}

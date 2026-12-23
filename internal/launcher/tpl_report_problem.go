@@ -13,14 +13,14 @@ const tplReportProblem = `
   <h2>{{t $.Lang "Сообщить об ошибке"}}</h2>
 
   {{if .SavedPath}}
-  <div style="background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:8px 10px;border-radius:2px;margin-bottom:12px;font-size:13px;word-break:break-all">
+  <div class="rp-saved">
     {{t $.Lang "Пакет сохранён"}}: <b>{{.SavedPath}}</b>
   </div>
   {{end}}
   {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
 
   {{if .Preview}}
-  <p style="margin-bottom:10px;font-size:13px;color:#555">
+  <p class="rp-intro">
     {{t $.Lang "Проверьте текст: в сообщениях об ошибках могли оказаться данные, которые вы не хотите отправлять. Всё, что здесь написано, можно исправить или удалить."}}
   </p>
   <form method="post" action="/report-problem/save">
@@ -31,9 +31,8 @@ const tplReportProblem = `
     <input type="hidden" name="did" value="{{.Did}}">
     <input type="hidden" name="expected" value="{{.Expected}}">
     <input type="hidden" name="got" value="{{.Got}}">
-    <textarea id="rp-text" name="report" rows="20" spellcheck="false"
-      style="width:100%;padding:8px;border:1px solid #ACA899;border-radius:2px;font-family:Consolas,monospace;font-size:12px;line-height:1.5">{{.Preview}}</textarea>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <textarea id="rp-text" name="report" class="rp-text" rows="20" spellcheck="false">{{.Preview}}</textarea>
+    <div class="rp-actions">
       <button class="btn-ok" type="submit">{{t $.Lang "Сохранить пакет…"}}</button>
       <button class="btn-cancel" type="button" id="rp-copy">{{t $.Lang "Скопировать текст"}}</button>
       <button class="btn-cancel" type="submit" formaction="/report-problem/edit">{{t $.Lang "Изменить описание"}}</button>
@@ -42,15 +41,15 @@ const tplReportProblem = `
       <a class="btn-cancel" href="/">← {{t $.Lang "Назад к списку баз"}}</a>
       <span id="rp-copied" style="color:#166534;font-size:12px;display:none">{{t $.Lang "Скопировано"}}</span>
     </div>
-    <div style="margin-top:8px;font-size:12px;color:#777">
+    <div class="rp-actions-hint muted">
       {{t $.Lang "В пакет попадёт этот текст и журналы — их содержимое видно в разделе «Журнал» выше."}}
     </div>
   </form>
 
   {{if .Contacts.Any}}
-  <div style="margin-top:16px;padding-top:12px;border-top:1px solid #ddd">
-    <div style="font-weight:600;margin-bottom:6px">{{t $.Lang "Куда отправить"}}</div>
-    <ul style="margin:0;padding-left:18px;color:#555;line-height:1.8">
+  <div class="rp-contacts">
+    <div class="rp-contacts-title">{{t $.Lang "Куда отправить"}}</div>
+    <ul>
       {{if .Contacts.App}}<li>{{t $.Lang "Поддержка конфигурации"}}: <b>{{.Contacts.App}}</b></li>{{end}}
       {{if .Contacts.Platform}}<li>{{t $.Lang "Разработчик платформы"}}: <b>{{.Contacts.Platform}}</b></li>{{end}}
       {{if .Contacts.IssuesURL}}<li><a href="{{.Contacts.IssuesURL}}" target="_blank" rel="noopener">{{t $.Lang "Трекер платформы"}}</a> — {{t $.Lang "нужен аккаунт GitHub"}}</li>{{end}}
@@ -73,30 +72,30 @@ const tplReportProblem = `
   {{else}}
 
   <form method="post" action="/report-problem">
-    <p style="margin-bottom:12px;font-size:13px;color:#555">
+    <p class="rp-intro">
       {{t $.Lang "Опишите, что случилось. Лаунчер добавит версию платформы, окружение и журналы — и соберёт всё в один файл. Отправить его нужно будет самостоятельно."}}
     </p>
 
     <div class="fg"><label>{{t $.Lang "Что вы делали"}}</label>
-      <textarea name="did" rows="2" style="width:100%;padding:6px 8px;border:1px solid #ACA899;border-radius:2px;font-size:13px">{{.Did}}</textarea></div>
+      <textarea name="did" rows="2">{{.Did}}</textarea></div>
     <div class="fg"><label>{{t $.Lang "Что вы ожидали"}}</label>
-      <textarea name="expected" rows="2" style="width:100%;padding:6px 8px;border:1px solid #ACA899;border-radius:2px;font-size:13px">{{.Expected}}</textarea></div>
+      <textarea name="expected" rows="2">{{.Expected}}</textarea></div>
     <div class="fg"><label>{{t $.Lang "Что получилось"}}</label>
-      <textarea name="got" rows="3" style="width:100%;padding:6px 8px;border:1px solid #ACA899;border-radius:2px;font-size:13px">{{.Got}}</textarea></div>
+      <textarea name="got" rows="3">{{.Got}}</textarea></div>
 
     <div class="fg"><label>{{t $.Lang "База, с которой возникла проблема"}}</label>
-      <select name="base" style="width:100%">
+      <select name="base">
         <option value="">{{t $.Lang "— не выбрана —"}}</option>
         {{range .Bases}}<option value="{{.ID}}"{{if eq .ID $.BaseID}} selected{{end}}>{{.Name}}</option>{{end}}
       </select>
     </div>
 
-    <label style="display:flex;align-items:center;gap:6px;margin:10px 0">
+    <label class="rp-check">
       <input type="checkbox" name="attach_log" value="1"{{if .AttachLog}} checked{{end}}>
       {{t $.Lang "Приложить журнал базы и след запусков платформы"}}
     </label>
 
-    <div style="margin-top:12px;display:flex;gap:8px">
+    <div class="rp-actions">
       <button class="btn-ok" type="submit">{{t $.Lang "Сформировать отчёт"}}</button>
       <a class="btn-cancel" href="/">← {{t $.Lang "Назад"}}</a>
     </div>

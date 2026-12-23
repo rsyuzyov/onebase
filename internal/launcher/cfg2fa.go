@@ -28,31 +28,20 @@ const cfgChallengeCookie = "onebase_cfg_2fa"
 var cfg2FATmpl = template.Must(template.New("cfg-2fa").Funcs(template.FuncMap{"t": tr}).Parse(`<!DOCTYPE html>
 <html lang="{{.Lang}}">
 <head><meta charset="utf-8"><title>{{t $.Lang "Конфигуратор — Вход"}}</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#ECE9D8;display:flex;align-items:center;justify-content:center;height:100vh}
-.box{background:#fff;padding:32px 40px;border:1px solid #ACA899;border-radius:2px;width:360px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-h2{margin:0 0 6px;color:#1a5fa8;font-size:17px;font-weight:600}
-.sub{font-size:12px;color:#666;margin-bottom:20px}
-label{display:block;font-size:12px;margin-bottom:3px;color:#444;font-weight:600}
-input{width:100%;padding:7px 9px;border:1px solid #ACA899;border-radius:2px;font-size:13px;margin-bottom:14px;outline:none;background:#fff}
-input:focus{border-color:#3070D8;box-shadow:0 0 0 2px rgba(48,112,216,.15)}
-.btn{width:100%;background:#1a5fa8;color:#fff;border:1px solid #1a5fa8;padding:8px;font-size:13px;border-radius:2px;cursor:pointer;font-weight:500}
-.btn:hover{background:#1550a0}
-.err{color:#c00;font-size:12px;margin-bottom:12px;padding:7px;background:#fff0f0;border-radius:2px;border:1px solid #fcc}
-.back{display:block;margin-top:14px;font-size:12px;color:#1a5fa8;text-decoration:none}
-</style></head>
-<body>
-<div class="box">
-  <h2>🔐 {{t $.Lang "Подтверждение входа"}}</h2>
-  <div class="sub">{{t $.Lang "Код из приложения-аутентификатора или резервный код"}} — {{.Login}}</div>
+<link rel="stylesheet" href="/static/launcher.css"></head>
+<body class="auth-page">
+<div class="auth-card">
+  <h2 class="auth-title">🔐 {{t $.Lang "Подтверждение входа"}}</h2>
+  <div class="auth-sub">{{t $.Lang "Код из приложения-аутентификатора или резервный код"}} — {{.Login}}</div>
   {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
   <form method="POST">
-    <label>{{t $.Lang "Код подтверждения"}}</label>
-    <input name="code" autofocus autocomplete="one-time-code" placeholder="123456">
-    <button class="btn" type="submit">{{t $.Lang "Подтвердить"}}</button>
+    <div class="auth-field">
+      <label>{{t $.Lang "Код подтверждения"}}</label>
+      <input class="auth-input" name="code" autofocus autocomplete="one-time-code" placeholder="123456">
+    </div>
+    <button class="auth-submit" type="submit">{{t $.Lang "Подтвердить"}}</button>
   </form>
-  <a class="back" href="/bases/{{.BaseID}}/configurator/login">← {{t $.Lang "Войти под другой учётной записью"}}</a>
+  <a class="auth-back" href="/bases/{{.BaseID}}/configurator/login">← {{t $.Lang "Войти под другой учётной записью"}}</a>
 </div>
 </body></html>`))
 

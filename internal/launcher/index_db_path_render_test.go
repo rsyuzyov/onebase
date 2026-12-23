@@ -35,8 +35,8 @@ func TestIndex_SQLiteListShowsDBFilePath(t *testing.T) {
 	if !strings.Contains(html, `C:\onebase\app.db`) {
 		t.Errorf("в списке нет пути к файлу SQLite (DBPath)")
 	}
-	if !strings.Contains(html, "💾") {
-		t.Errorf("у строки данных SQLite нет иконки-маркера 💾")
+	if !strings.Contains(html, `class="base-icon base-icon-sqlite"`) {
+		t.Errorf("у строки данных SQLite нет иконки-маркера файла")
 	}
 }
 
@@ -62,7 +62,7 @@ func TestIndex_SQLiteInfoPanelShowsDBFile(t *testing.T) {
 }
 
 // Для PostgreSQL поведение не меняется: в списке видна маскированная строка
-// подключения, иконка-маркер файла 💾 не добавляется.
+// подключения, иконка-маркер файла не добавляется.
 func TestIndex_PostgresListShowsMaskedDSN(t *testing.T) {
 	vm := &baseVM{Base: &Base{
 		ID: "p1", Name: "Серверная", ConfigSource: "database",
@@ -72,7 +72,7 @@ func TestIndex_PostgresListShowsMaskedDSN(t *testing.T) {
 	if !strings.Contains(html, "postgres://user:***@host/db") {
 		t.Errorf("в списке нет маскированной строки подключения PostgreSQL")
 	}
-	if strings.Contains(html, "💾") {
-		t.Errorf("для PostgreSQL не должно быть иконки-маркера файла 💾")
+	if strings.Contains(html, `class="base-icon base-icon-sqlite"`) {
+		t.Errorf("для PostgreSQL не должно быть иконки-маркера файла")
 	}
 }

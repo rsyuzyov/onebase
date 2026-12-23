@@ -43,14 +43,25 @@ func TestCloseDialogBrowserHTMLAccessibilityAndContract(t *testing.T) {
 		`value="ask"`,
 		`value="background"`,
 		`value="stop"`,
-		`max-height:calc(100vh - 40px)`,
-		`max-height:180px`,
+		`href="/static/launcher.css"`,
 		`closeRequestJSON('/close-stop'`,
 		`var _onebaseCloseDialogBegin = true;`,
 		`var _onebaseCloseDialogEnd = true;`,
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("rendered close dialog does not contain %q", want)
+		}
+	}
+	closeCSS, err := os.ReadFile(filepath.Join("static", "launcher.css"))
+	if err != nil {
+		t.Fatalf("read launcher.css: %v", err)
+	}
+	for _, want := range []string{
+		`max-height: calc(100vh - 40px)`,
+		`max-height: 180px`,
+	} {
+		if !strings.Contains(string(closeCSS), want) {
+			t.Errorf("launcher.css does not contain %q", want)
 		}
 	}
 	if strings.Contains(html, "if (_runningCount > 0 && !confirm") {
